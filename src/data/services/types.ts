@@ -26,6 +26,7 @@ export interface FAQItem {
 export interface DemoVideo {
   src: string;
   poster?: string;
+  portrait?: boolean;
   uploadDate?: string;
   captions?: {
     src: string;

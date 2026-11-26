@@ -146,9 +146,11 @@ export const aiCustomerSupport = {
           'Escalates enquiries when human assistance is required.',
         ],
         disclaimer: 'The clinic is fictional. The AI responses are real.',
-        // Add a video object here when the recording is available. Put self-hosted media
-        // in public/ and use root-relative URLs for the recording, poster and captions.
-        // Include the actual first publication date to enable VideoObject markup.
+        video: {
+          src: '/videos/ai-receptionist-demo.mp4',
+          poster: '/videos/ai-receptionist-demo-poster.webp',
+          portrait: true,
+        },
       },
     ],
     callout: {
