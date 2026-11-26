@@ -1,0 +1,36 @@
+---
+import Icon from '../Icon.astro';
+import type { DemoVideo } from '../../data/services/types';
+
+interface Props {
+  title: string;
+  video?: DemoVideo;
+}
+
+const { title, video } = Astro.props;
+---
+
+{video ? (
+  <video
+    aria-label={title}
+    title={title}
+    src={video.src}
+    poster={video.poster}
+    controls
+    playsinline
+    preload="none"
+    class="aspect-video w-full rounded-2xl border border-slate-blue-400/30 bg-navy-950 object-contain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400"
+  >
+    {video.captions && (
+      <track kind="captions" src={video.captions.src} srclang={video.captions.language} label={video.captions.label} />
+    )}
+    <a href={video.src}>Watch {title}</a>
+  </video>
+) : (
+  <div class="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-slate-blue-400/30 bg-navy-950 px-4 text-center">
+    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-400/10 text-teal-400">
+      <Icon name="video" class="h-7 w-7" />
+    </span>
+    <p class="text-base font-medium text-slate-blue-300">Demo video coming soon.</p>
+  </div>
+)}

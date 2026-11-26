@@ -3,8 +3,8 @@
 // The label, headline, intro, the two option names, the email address and the
 // thank-you text are the client's wording or choices. Do not reword without asking.
 
-// The two services this section talks to. Change them here only.
-const calendlyUrl = 'https://calendly.com/kavalirlabs/meeting-30-minutes';
+import { CALENDLY_URL } from '../data/site';
+
 const formspreeEndpoint = 'https://formspree.io/f/xyewwykj';
 const email = 'info@kavalirlabs.com';
 
@@ -46,7 +46,7 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
 
       <div class="mt-10">
         <a
-          href={calendlyUrl}
+          href={CALENDLY_URL}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-teal-400 px-5 py-4 text-base font-semibold text-navy-950 transition hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 sm:w-auto sm:px-8"

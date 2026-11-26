@@ -1,0 +1,65 @@
+import type { IconName } from '../icons';
+
+export interface SectionCopy {
+  label?: string;
+  heading: string;
+  description: string;
+}
+
+export interface ServiceItem {
+  title: string;
+  description: string;
+  icon?: IconName;
+}
+
+export interface ServiceCallout {
+  heading: string;
+  description: string;
+  action: string;
+}
+
+export interface FAQItem {
+  question: string;
+  answer: readonly string[];
+}
+
+export interface DemoVideo {
+  src: string;
+  poster?: string;
+  uploadDate?: string;
+  captions?: {
+    src: string;
+    language: string;
+    label: string;
+  };
+}
+
+export interface ServiceDemo {
+  title: string;
+  description: string;
+  features: readonly string[];
+  disclaimer?: string;
+  video?: DemoVideo;
+}
+
+export interface ServicePageData {
+  name: string;
+  path: `/services/${string}/`;
+  seo: { title: string; description: string };
+  hero: {
+    label: string;
+    heading: string;
+    description: readonly string[];
+    trust: readonly string[];
+  };
+  benefits: SectionCopy & { items: readonly ServiceItem[] };
+  capabilities: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
+  integrations?: SectionCopy & {
+    items: readonly { title: string; icon: IconName }[];
+    note: string;
+  };
+  demos?: SectionCopy & { items: readonly ServiceDemo[]; callout: ServiceCallout };
+  industries?: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
+  faq: SectionCopy & { items: readonly FAQItem[] };
+  final: SectionCopy & { trust: readonly string[]; closing: string };
+}

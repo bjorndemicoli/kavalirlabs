@@ -1,0 +1,43 @@
+---
+import Icon from '../Icon.astro';
+import type { ServiceItem } from '../../data/services/types';
+
+interface Props {
+  items: readonly ServiceItem[];
+  layout?: 'cards' | 'rows' | 'columns';
+}
+
+const { items, layout = 'cards' } = Astro.props;
+const dark = layout === 'rows';
+const gridClasses = {
+  cards: 'gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5',
+  rows: 'gap-x-8 sm:grid-cols-2 lg:gap-x-12',
+  columns: 'gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3',
+};
+const itemClasses = {
+  cards: 'rounded-2xl border border-navy-900/10 bg-white/65 p-6',
+  rows: 'flex items-start gap-4 border-t border-slate-blue-400/30 py-5',
+  columns: 'border-t border-navy-900/15 pt-5',
+};
+---
+
+<ul role="list" class:list={['mt-9 grid sm:mt-11', gridClasses[layout]]}>
+  {items.map(({ title, description, icon }) => (
+    <li class={itemClasses[layout]}>
+      {icon && (
+        <span class:list={[
+          'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
+          dark ? 'bg-teal-400/10 text-teal-400' : 'mb-4 bg-teal-700/10 text-teal-700',
+        ]}>
+          <Icon name={icon} class="h-6 w-6" />
+        </span>
+      )}
+      <div>
+        <h3 class="font-display text-xl font-semibold leading-snug tracking-tight">{title}</h3>
+        <p class:list={['mt-2 text-base leading-relaxed', dark ? 'text-slate-blue-300' : 'text-slate-blue-600']}>
+          {description}
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>

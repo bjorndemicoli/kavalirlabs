@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { ORGANIZATION_ID } from '../data/site';
 // The two font files every page uses, preloaded so text renders in its final font sooner.
 import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -14,8 +15,10 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const isHome = Astro.url.pathname === '/';
+const { pathname } = Astro.url;
+// Match the directory URLs in the sitemap, even when a host accepts slashless requests.
+const canonical = new URL(pathname.endsWith('/') ? pathname : `${pathname}/`, Astro.site);
+const isHome = pathname === '/';
 
 // Image shown when the link is shared (public/og-image.png, 1200 x 630).
 const shareImage = new URL('/og-image.png', Astro.site);
@@ -25,6 +28,7 @@ const shareImageAlt = 'Kavalir Labs. Less manual work. More time for your busine
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': new URL(ORGANIZATION_ID, Astro.site).href,
   name: 'Kavalir Labs',
   url: 'https://kavalirlabs.com/',
   email: 'info@kavalirlabs.com',
@@ -63,8 +67,10 @@ const organization = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
 
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+    <slot name="head" />
 
     {/*
       Scroll reveal for elements marked data-reveal (styles in global.css).

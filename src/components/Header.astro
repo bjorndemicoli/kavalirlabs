@@ -1,8 +1,10 @@
 ---
 // Site header with the main menu. It stays at the top of the screen while scrolling.
 // Links start with "/" so they also work from the privacy policy and 404 pages.
+import { CONTACT_URL, SERVICES_URL } from '../data/site';
+
 const links = [
-  { href: '/#services', label: 'Services' },
+  { href: SERVICES_URL, label: 'Services' },
   { href: '/#how-it-works', label: 'How It Works' },
   { href: '/#why-kavalir-labs', label: 'Why Us' },
   { href: '/#faq', label: 'FAQ' },
@@ -42,7 +44,7 @@ const focusClass =
 
     <div class="flex items-center gap-2 sm:gap-3">
       <a
-        href="/#contact"
+        href={CONTACT_URL}
         class:list={[
           'whitespace-nowrap rounded-full border border-slate-blue-400/80 px-4 py-2 text-sm font-medium text-offwhite transition-colors hover:border-teal-400 hover:text-teal-300 sm:px-5',
           focusClass,

@@ -1,0 +1,19 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  items: readonly string[];
+  inline?: boolean;
+}
+
+const { items, inline = false } = Astro.props;
+---
+
+<ul role="list" class:list={[inline ? 'flex flex-wrap gap-x-6 gap-y-3' : 'space-y-3']}>
+  {items.map((item) => (
+    <li class="flex items-start gap-2 text-base leading-6 text-slate-blue-300">
+      <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-teal-400" />
+      <span>{item}</span>
+    </li>
+  ))}
+</ul>
