@@ -1,0 +1,10 @@
+[project]
+name = "chatbot"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "langchain>=1.5.2",
+    "langchain-google-genai>=4.5.2",
+    "python-dotenv>=1.2.4",
+]
