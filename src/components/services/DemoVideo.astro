@@ -26,7 +26,7 @@ const lazyLoading = { loading: 'lazy' } as const;
     height={video.portrait ? 640 : 360}
     class:list={[
       'block h-auto w-full rounded-2xl border border-slate-blue-400/30 bg-navy-950 object-contain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400',
-      video.portrait ? 'mx-auto aspect-[9/16] max-w-sm lg:aspect-video lg:max-w-none' : 'aspect-video',
+      video.portrait ? 'mx-auto aspect-[9/16] max-w-sm lg:max-w-none' : 'aspect-video',
     ]}
   >
     {video.captions && (

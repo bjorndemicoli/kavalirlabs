@@ -108,21 +108,32 @@ const structuredData = {
   {demos && demos.items.length > 0 && (
     <ServiceSection id="demo" copy={demos} dark focusTarget>
       <div class="mt-9 space-y-10 sm:mt-11">
-        {demos.items.map((demo, index) => (
-          <article aria-labelledby={`demo-title-${index}`} class="grid items-start gap-y-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10">
-            <div class="lg:col-start-2 lg:row-start-1">
-              <h3 id={`demo-title-${index}`} class="font-display text-2xl font-semibold leading-snug tracking-tight">{demo.title}</h3>
-              <p class="mt-3 text-base leading-relaxed text-slate-blue-300">{demo.description}</p>
-            </div>
-            <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-              <DemoVideo title={demo.title} video={demo.video} />
-            </div>
-            <div class="lg:col-start-2 lg:row-start-2">
-              <ServiceChecklist items={demo.features} />
-              {demo.disclaimer && <p class="mt-5 text-sm font-medium leading-relaxed text-slate-blue-300">{demo.disclaimer}</p>}
-            </div>
-          </article>
-        ))}
+        {demos.items.map((demo, index) => {
+          const portrait = demo.video?.portrait;
+          return (
+            <article
+              aria-labelledby={`demo-title-${index}`}
+              class:list={[
+                'grid items-start gap-y-5 lg:gap-x-10',
+                portrait
+                  ? 'lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:grid-rows-2'
+                  : 'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]',
+              ]}
+            >
+              <div class:list={['lg:col-start-2 lg:row-start-1', { 'lg:self-end': portrait }]}>
+                <h3 id={`demo-title-${index}`} class="font-display text-2xl font-semibold leading-snug tracking-tight">{demo.title}</h3>
+                <p class="mt-3 text-base leading-relaxed text-slate-blue-300">{demo.description}</p>
+              </div>
+              <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                <DemoVideo title={demo.title} video={demo.video} />
+              </div>
+              <div class="lg:col-start-2 lg:row-start-2">
+                <ServiceChecklist items={demo.features} />
+                {demo.disclaimer && <p class="mt-5 text-sm font-medium leading-relaxed text-slate-blue-300">{demo.disclaimer}</p>}
+              </div>
+            </article>
+          );
+        })}
       </div>
       <ServiceCallout copy={demos.callout} dark />
     </ServiceSection>
