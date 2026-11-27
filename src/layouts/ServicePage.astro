@@ -17,6 +17,7 @@ interface Props {
 
 const { service } = Astro.props;
 const { seo, hero, benefits, capabilities, integrations, demos, industries, faq, final } = service;
+const lastDemo = demos?.items.at(-1);
 const canonical = new URL(service.path, Astro.site);
 const breadcrumbs = [
   { name: 'Home', href: '/' },
@@ -116,26 +117,27 @@ const structuredData = {
               class:list={[
                 'grid items-start gap-y-5 lg:gap-x-10',
                 portrait
-                  ? 'lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:grid-rows-2'
+                  ? 'lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr]'
                   : 'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]',
               ]}
             >
-              <div class:list={['lg:col-start-2 lg:row-start-1', { 'lg:self-end': portrait }]}>
+              <div class:list={['lg:col-start-2', portrait ? 'lg:row-start-2' : 'lg:row-start-1']}>
                 <h3 id={`demo-title-${index}`} class="font-display text-2xl font-semibold leading-snug tracking-tight">{demo.title}</h3>
                 <p class="mt-3 text-base leading-relaxed text-slate-blue-300">{demo.description}</p>
               </div>
-              <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+              <div class="lg:col-start-1 lg:row-start-1 lg:row-end-[-1]">
                 <DemoVideo title={demo.title} video={demo.video} />
               </div>
-              <div class="lg:col-start-2 lg:row-start-2">
+              <div class:list={['lg:col-start-2', portrait ? 'lg:row-start-3' : 'lg:row-start-2']}>
                 <ServiceChecklist items={demo.features} />
                 {demo.disclaimer && <p class="mt-5 text-sm font-medium leading-relaxed text-slate-blue-300">{demo.disclaimer}</p>}
+                {portrait && demo === lastDemo && <ServiceCallout copy={demos.callout} dark stacked />}
               </div>
             </article>
           );
         })}
       </div>
-      <ServiceCallout copy={demos.callout} dark />
+      {!lastDemo?.video?.portrait && <ServiceCallout copy={demos.callout} dark />}
     </ServiceSection>
   )}
 

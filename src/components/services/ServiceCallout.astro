@@ -5,13 +5,15 @@ import type { ServiceCallout } from '../../data/services/types';
 interface Props {
   copy: ServiceCallout;
   dark?: boolean;
+  stacked?: boolean;
 }
 
-const { copy, dark = false } = Astro.props;
+const { copy, dark = false, stacked = false } = Astro.props;
 ---
 
 <div class:list={[
-  'mt-10 flex flex-col gap-5 rounded-2xl border p-6 sm:mt-12 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10',
+  'mt-10 flex flex-col gap-5 rounded-2xl border p-6 sm:mt-12 sm:p-8',
+  stacked ? 'lg:mt-6 lg:p-6' : 'lg:flex-row lg:items-center lg:justify-between lg:gap-10',
   dark ? 'border-slate-blue-400/30 bg-navy-800/70' : 'border-teal-700/25 bg-teal-700/5',
 ]}>
   <div>
