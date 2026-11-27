@@ -105,29 +105,6 @@ const structuredData = {
     </div>
   </section>
 
-  <ServiceSection id="benefits" copy={benefits}>
-    <ServiceGrid items={benefits.items} />
-  </ServiceSection>
-
-  <ServiceSection id="capabilities" copy={capabilities} dark>
-    <ServiceGrid items={capabilities.items} layout="rows" />
-    <ServiceCallout copy={capabilities.callout} dark />
-  </ServiceSection>
-
-  {integrations && (
-    <ServiceSection id="integrations" copy={integrations}>
-      <ul role="list" class="mt-9 grid gap-3 sm:mt-11 sm:grid-cols-2 lg:grid-cols-3">
-        {integrations.items.map(({ icon, title }) => (
-          <li class="flex items-center gap-4 rounded-xl border border-navy-900/10 bg-white/65 px-5 py-4 font-medium">
-            <Icon name={icon} class="h-6 w-6 shrink-0 text-teal-700" />
-            {title}
-          </li>
-        ))}
-      </ul>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-slate-blue-600">{integrations.note}</p>
-    </ServiceSection>
-  )}
-
   {demos && demos.items.length > 0 && (
     <ServiceSection id="demo" copy={demos} dark focusTarget>
       <div class="mt-9 space-y-10 sm:mt-11">
@@ -148,6 +125,29 @@ const structuredData = {
         ))}
       </div>
       <ServiceCallout copy={demos.callout} dark />
+    </ServiceSection>
+  )}
+
+  <ServiceSection id="benefits" copy={benefits}>
+    <ServiceGrid items={benefits.items} />
+  </ServiceSection>
+
+  <ServiceSection id="capabilities" copy={capabilities} dark>
+    <ServiceGrid items={capabilities.items} layout="rows" />
+    <ServiceCallout copy={capabilities.callout} dark />
+  </ServiceSection>
+
+  {integrations && (
+    <ServiceSection id="integrations" copy={integrations}>
+      <ul role="list" class="mt-9 grid gap-3 sm:mt-11 sm:grid-cols-2 lg:grid-cols-3">
+        {integrations.items.map(({ icon, title }) => (
+          <li class="flex items-center gap-4 rounded-xl border border-navy-900/10 bg-white/65 px-5 py-4 font-medium">
+            <Icon name={icon} class="h-6 w-6 shrink-0 text-teal-700" />
+            {title}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-slate-blue-600">{integrations.note}</p>
     </ServiceSection>
   )}
 
