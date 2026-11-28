@@ -7,20 +7,20 @@ export const aiCustomerSupport = {
   seo: {
     title: 'AI Customer Support & Chatbots Malta | Kavalir Labs',
     description:
-      'Automate customer enquiries, booking requests and customer support with custom AI solutions. Available 24/7, built around your business.',
+      'Custom AI customer support, chatbots and AI receptionists for businesses in Malta and worldwide. Automate enquiries, bookings and routine support 24/7.',
   },
   hero: {
     label: 'AI Customer Support',
-    heading: 'Your business never has to miss a customer enquiry again.',
+    heading: 'AI customer support that works around the clock.',
     description: [
       'Deliver faster, smarter customer support with AI-powered assistants that answer questions, capture booking requests and handle routine enquiries — 24/7.',
-      'Built around your business, integrated with your existing systems and designed to work alongside your team.',
+      'Kavalir Labs builds AI customer support solutions for businesses in Malta and worldwide, designed around your existing systems and the way your team works.',
     ],
     trust: ['24/7 availability', 'Security-focused', 'Custom integrations'],
   },
   benefits: {
     label: 'Business Benefits',
-    heading: 'Better customer experiences. Less work for your team.',
+    heading: 'Faster customer support. Less work for your team.',
     description: 'Give your customers the support they need while freeing your team to focus on work that matters.',
     items: [
       {
@@ -57,7 +57,7 @@ export const aiCustomerSupport = {
   },
   capabilities: {
     label: 'Capabilities',
-    heading: 'More than a chatbot. An intelligent extension of your team.',
+    heading: 'AI chatbots, receptionists and automated support workflows.',
     description:
       'From answering simple questions to executing complex workflows, we build AI customer support solutions around your business requirements.',
     items: [
@@ -119,7 +119,7 @@ export const aiCustomerSupport = {
     },
   },
   integrations: {
-    heading: 'Built around the tools you already use.',
+    heading: 'AI support that connects to the tools you already use.',
     description: 'Connect your AI customer support solution with your existing business systems, without unnecessarily replacing your technology.',
     items: [
       { icon: 'users', title: 'CRM systems' },
@@ -133,7 +133,7 @@ export const aiCustomerSupport = {
   },
   demos: {
     label: 'See It in Action',
-    heading: 'Real solutions. Real possibilities.',
+    heading: 'How an AI receptionist handles customer enquiries.',
     description: 'See how an AI-powered receptionist handles customer enquiries, captures booking requests and works alongside your team.',
     items: [
       {
@@ -150,6 +150,9 @@ export const aiCustomerSupport = {
           src: '/videos/ai-receptionist-demo.mp4',
           poster: '/videos/ai-receptionist-demo-poster.webp',
           portrait: true,
+          // First public deployment containing the recording (commit 5df294d).
+          uploadDate: '2026-11-27',
+          duration: 'PT1M1.275S',
         },
       },
     ],
@@ -161,7 +164,7 @@ export const aiCustomerSupport = {
   },
   industries: {
     label: 'Industry Use Cases',
-    heading: 'Different industries. Different challenges. Custom solutions.',
+    heading: 'Customer support built for the way your industry works.',
     description: 'From small businesses to large enterprises, we design AI customer support solutions around the way your organisation operates.',
     items: [
       {
@@ -209,7 +212,7 @@ export const aiCustomerSupport = {
   },
   faq: {
     label: 'Frequently Asked Questions',
-    heading: 'Your questions, answered.',
+    heading: 'Answers about pricing, setup and ongoing support.',
     description: 'Everything you need to know about implementing AI customer support in your business.',
     items: [
       {

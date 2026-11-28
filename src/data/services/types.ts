@@ -28,6 +28,7 @@ export interface DemoVideo {
   poster?: string;
   portrait?: boolean;
   uploadDate?: string;
+  duration?: string;
   captions?: {
     src: string;
     language: string;

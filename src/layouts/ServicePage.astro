@@ -44,7 +44,7 @@ const structuredData = {
       url: canonical.href,
       description: seo.description,
       provider: { '@id': new URL(ORGANIZATION_ID, Astro.site).href },
-      areaServed: 'Worldwide',
+      areaServed: [{ '@type': 'Country', name: 'Malta' }, 'Worldwide'],
     },
     ...(demos?.items.flatMap(({ title, description, video }) => (
       video?.poster && video.uploadDate
@@ -55,6 +55,7 @@ const structuredData = {
             contentUrl: new URL(video.src, canonical).href,
             thumbnailUrl: new URL(video.poster, canonical).href,
             uploadDate: video.uploadDate,
+            duration: video.duration,
           }]
         : []
     )) ?? []),
