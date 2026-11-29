@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kavalir Labs · Customer Lifecycle Automation</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="timeline.js"></script>
+</head>
+<body>
+<div id="preview">
+<main id="stage" aria-label="Illustrative customer lifecycle automation demo">
+  <header class="masthead">
+    <span class="wordmark">Kavalir Labs</span>
+    <span class="series-label">Lifecycle automation</span>
+  </header>
+
+  <section id="signup" class="scene">
+    <h1>Your customer signs up.<br><em>What happens next?</em></h1>
+    <article class="panel signup-panel">
+      <header class="window-header">
+        <span class="app-icon navy" data-icon="person"></span>
+        <div><h2>Larkwell Club</h2><small>Create your membership</small></div>
+      </header>
+      <div class="signup-form">
+        <div class="form-row"><span>Name</span><strong>Sarah Morgan</strong></div>
+        <div class="form-row"><span>Plan</span><strong>Premium Membership</strong></div>
+        <div class="form-row form-consent"><span>Marketing consent</span><strong><span class="tiny-check" data-icon="check"></span> Granted</strong></div>
+        <div class="signup-action"><span id="submit">Sign up</span><span id="signup-cursor" data-icon="cursor"></span></div>
+      </div>
+    </article>
+    <p class="demo-note">Illustrative demo · Fictional business and customer</p>
+  </section>
+
+  <section id="onboarding" class="scene">
+    <h1>Signup starts<br><em>onboarding.</em></h1>
+    <div class="event" data-in=".04">
+      <span class="app-icon dark-teal" data-icon="bolt"></span>
+      <div><strong>Registration received</strong><small>Sarah Morgan</small></div>
+    </div>
+    <article class="panel activities" data-in=".20" aria-label="Customer onboarding">
+      <div class="activity-row">
+        <span class="app-icon" data-icon="person"></span>
+        <div class="activity-copy"><h2>CRM</h2><small id="crm-copy">Creating customer record</small></div>
+        <span id="crm-status" class="pill quiet">Creating</span>
+      </div>
+      <div class="activity-row">
+        <span class="app-icon blue" data-icon="mail"></span>
+        <div class="activity-copy"><h2>Welcome email</h2><small class="email-subject">Welcome, Sarah!</small></div>
+        <span id="welcome-status" class="pill quiet">Sending</span>
+      </div>
+      <div class="activity-row">
+        <span class="app-icon warm" data-icon="gift"></span>
+        <div class="activity-copy"><h2>Rewards</h2><small id="reward-copy">Checking welcome bonus eligibility</small></div>
+        <span id="reward-status" class="pill quiet">Checking</span>
+      </div>
+      <div class="activity-row">
+        <span class="app-icon" data-icon="newsletter"></span>
+        <div class="activity-copy"><h2>Newsletter</h2><small id="marketing-copy">Checking marketing consent</small></div>
+        <span id="marketing-status" class="pill quiet">Checking</span>
+      </div>
+    </article>
+    <div class="result" data-in="5.67"><span class="result-icon" data-icon="check"></span>Customer onboarded successfully</div>
+  </section>
+
+  <section id="inactivity" class="scene">
+    <h1><em>30 days later…</em></h1>
+    <article class="panel activity-dashboard" data-in=".10">
+      <header class="window-header">
+        <span class="app-icon navy" data-icon="activity"></span>
+        <div><h2>Customer activity</h2><small>Larkwell Club</small></div>
+      </header>
+      <div class="dashboard-body">
+        <div class="dashboard-row"><strong>Sarah Morgan</strong><span class="pill caution">30 days inactive</span></div>
+        <div class="dashboard-row consent-row">
+          <span>Marketing consent</span><span id="inactivity-consent" class="pill quiet">Checking</span>
+        </div>
+      </div>
+    </article>
+    <article class="panel reengagement" data-in="1.76">
+      <header class="window-header">
+        <span class="app-icon blue" data-icon="mail"></span>
+        <div><h2>Re-engagement email</h2></div>
+        <span id="reengagement-status" class="pill quiet">Draft</span>
+      </header>
+      <div class="message">
+        <div class="recipient">To <strong>Sarah Morgan</strong></div>
+        <div class="subject">We miss you, Sarah!</div>
+        <p>Your membership benefits are waiting for you.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="renewal" class="scene">
+    <h1>Subscription <em>renewal.</em></h1>
+    <article class="panel renewal-panel" data-in=".07">
+      <header class="window-header">
+        <span class="app-icon navy" data-icon="calendar"></span>
+        <div><h2>Subscription</h2><small>Larkwell Club</small></div>
+        <span id="renewal-status" class="pill caution">Upcoming renewal</span>
+      </header>
+      <div class="subscription-details">
+        <div><strong>Sarah Morgan</strong><small>Premium Membership</small></div>
+        <div class="renewal-price"><strong>€29.99</strong><small>Renewal amount</small></div>
+      </div>
+      <div class="renewal-log">
+        <div class="log-row">
+          <span class="app-icon blue" data-icon="mail"></span>
+          <div><h2>Renewal reminder</h2><small>To Sarah Morgan</small></div>
+          <span id="reminder-status" class="pill quiet">Queued</span>
+        </div>
+        <div id="payment-flow">
+          <div class="day-divider" data-in="3.22">On renewal day</div>
+          <div class="log-row" data-in="3.45">
+            <span class="app-icon" data-icon="card"></span>
+            <div><h2>Recurring payment</h2><small>From payment provider</small></div>
+            <span id="payment-status" class="pill quiet">Awaiting</span>
+          </div>
+          <div class="log-row" data-in="5.70">
+            <span class="app-icon blue" data-icon="receipt"></span>
+            <div><h2>Payment receipt</h2><small>To Sarah Morgan</small></div>
+            <span id="receipt-status" class="pill quiet">Sending</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    <div class="result" data-in="6.78"><span class="result-icon" data-icon="check"></span>Subscription renewed successfully</div>
+  </section>
+
+  <section id="closing" class="scene closing">
+    <div id="system-overview" class="system-overview" aria-label="Connected systems">
+      <div class="overview-route"></div>
+      <div class="system-tile"><span data-icon="person"></span>Customer management</div>
+      <div class="system-tile"><span data-icon="mail"></span>Email marketing</div>
+      <div class="system-tile"><span data-icon="gift"></span>Rewards</div>
+      <div class="system-tile"><span data-icon="activity"></span>Customer activity</div>
+      <div class="system-tile"><span data-icon="calendar"></span>Subscription management</div>
+      <div class="system-tile"><span data-icon="card"></span>Payments</div>
+    </div>
+    <div class="closing-copy" data-in=".17">
+      <h1>From signup to<br>renewal. <em>Automated.</em></h1>
+      <p class="service-name">Business Process Automation<br>&amp; Integration</p>
+      <p class="closing-domain">kavalirlabs.com</p>
+      <p class="demo-note">Illustrative demo</p>
+    </div>
+  </section>
+
+  <footer id="domain">kavalirlabs.com</footer>
+</main>
+</div>
+<div id="controls" hidden>
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" step=".01" aria-label="Video timeline">
+  <output id="time"></output>
+</div>
+</body>
+</html>

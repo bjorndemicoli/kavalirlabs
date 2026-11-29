@@ -1,6 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { ADMINISTRATIVE_AUTOMATION_PATH, AI_CUSTOMER_SUPPORT_PATH, CUSTOM_AI_SOLUTIONS_PATH } from '../data/site';
+import {
+  ADMINISTRATIVE_AUTOMATION_PATH,
+  AI_CUSTOMER_SUPPORT_PATH,
+  BUSINESS_PROCESS_AUTOMATION_PATH,
+  CUSTOM_AI_SOLUTIONS_PATH,
+  SALES_LEAD_AUTOMATION_PATH,
+} from '../data/site';
 
 // Section 3: Our Services
 // The label, heading, service names, descriptions, examples and the closing message
@@ -33,6 +39,7 @@ const services = [
   {
     icon: 'trend',
     title: 'Sales & Lead Automation',
+    href: SALES_LEAD_AUTOMATION_PATH,
     description:
       'Convert more opportunities into sales by automating lead qualification, CRM processes and customer follow-ups.',
     capabilities: [
@@ -44,6 +51,7 @@ const services = [
   {
     icon: 'flow',
     title: 'Business Process Automation & Integration',
+    href: BUSINESS_PROCESS_AUTOMATION_PATH,
     description:
       'Streamline business operations by connecting existing systems, automating repetitive workflows and eliminating unnecessary manual tasks.',
     capabilities: [

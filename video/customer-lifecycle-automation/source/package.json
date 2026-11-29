@@ -1,0 +1,11 @@
+{
+  "name": "kavalir-labs-customer-lifecycle-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.0"
+  }
+}

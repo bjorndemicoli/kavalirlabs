@@ -159,12 +159,12 @@ const structuredData = {
   )}
 
   <ServiceSection id="benefits" copy={benefits}>
-    <ServiceGrid items={benefits.items} />
+    <ServiceGrid items={benefits.items} columns={benefits.columns} />
   </ServiceSection>
 
   <ServiceSection id="capabilities" copy={capabilities} dark>
     <ServiceGrid items={capabilities.items} layout="rows" />
-    <ServiceCallout copy={capabilities.callout} dark />
+    {capabilities.callout && <ServiceCallout copy={capabilities.callout} dark />}
   </ServiceSection>
 
   {process && (

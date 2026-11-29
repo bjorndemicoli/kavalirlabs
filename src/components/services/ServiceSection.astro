@@ -30,9 +30,11 @@ const headingId = `${id}-heading`;
       <h2 id={headingId} class:list={['text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl', { 'mt-4': copy.label }]}>
         {copy.heading}
       </h2>
-      <p class:list={['mt-5 max-w-2xl text-lg leading-relaxed', dark ? 'text-slate-blue-300' : 'text-slate-blue-600']}>
-        {copy.description}
-      </p>
+      {copy.description && (
+        <p class:list={['mt-5 max-w-2xl text-lg leading-relaxed', dark ? 'text-slate-blue-300' : 'text-slate-blue-600']}>
+          {copy.description}
+        </p>
+      )}
     </div>
     <slot />
   </div>

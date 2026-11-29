@@ -3,7 +3,7 @@ import type { IconName } from '../icons';
 export interface SectionCopy {
   label?: string;
   heading: string;
-  description: string;
+  description?: string;
 }
 
 export interface ServiceItem {
@@ -55,8 +55,8 @@ export interface ServicePageData {
     trust: readonly string[];
     secondaryAction?: 'demo' | 'capabilities';
   };
-  benefits: SectionCopy & { items: readonly ServiceItem[] };
-  capabilities: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
+  benefits: SectionCopy & { items: readonly ServiceItem[]; columns?: 2 | 3 };
+  capabilities: SectionCopy & { items: readonly ServiceItem[]; callout?: ServiceCallout };
   useCases?: SectionCopy & { items: readonly ServiceItem[] };
   process?: SectionCopy & { items: readonly ServiceItem[] };
   security?: SectionCopy & { items: readonly string[] };
@@ -67,5 +67,5 @@ export interface ServicePageData {
   demos?: SectionCopy & { items: readonly ServiceDemo[]; callout: ServiceCallout };
   industries?: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
   faq: SectionCopy & { items: readonly FAQItem[] };
-  final: SectionCopy & { trust: readonly string[]; closing: string };
+  final: SectionCopy & { description: string; trust: readonly string[]; closing: string };
 }

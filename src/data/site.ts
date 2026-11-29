@@ -1,6 +1,8 @@
 export const AI_CUSTOMER_SUPPORT_PATH = '/services/ai-customer-support/';
 export const ADMINISTRATIVE_AUTOMATION_PATH = '/services/administrative-automation/';
 export const CUSTOM_AI_SOLUTIONS_PATH = '/services/custom-ai-solutions/';
+export const BUSINESS_PROCESS_AUTOMATION_PATH = '/services/business-process-automation/';
+export const SALES_LEAD_AUTOMATION_PATH = '/services/sales-lead-automation/';
 export const SERVICES_URL = '/#services';
 export const CONTACT_URL = '/#contact';
 export const CALENDLY_URL = 'https://calendly.com/kavalirlabs/meeting-30-minutes';
