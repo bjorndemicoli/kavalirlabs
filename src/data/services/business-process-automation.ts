@@ -16,7 +16,30 @@ export const businessProcessAutomation = {
       'Connect your existing systems, automate repetitive workflows and streamline business operations with reliable automation solutions built around your processes.',
     ],
     trust: ['Workflow automation', 'System integration', 'Automated approvals'],
-    secondaryAction: 'capabilities',
+    secondaryAction: 'demo',
+  },
+  demos: {
+    heading: 'See Business Process Automation in Action',
+    description: 'Discover how connected business systems can automate customer onboarding, re-engagement and subscription management, reducing manual work throughout the customer lifecycle.',
+    items: [
+      {
+        title: 'Customer Lifecycle Automation',
+        description: 'This demonstration illustrates how customer signups, inactivity and subscription renewals can trigger automated workflows across multiple business systems.',
+        features: [
+          'Automated customer onboarding and CRM updates.',
+          'Personalised communications and welcome rewards.',
+          'Customer inactivity detection and re-engagement.',
+          'Automated subscription renewals and payment notifications.',
+        ],
+        supportingText: 'Customer lifecycle automation is one example. The same approach can be adapted to a wide range of business processes and system integrations.',
+        disclaimer: 'Illustrative demonstration using fictional customer information.',
+        video: {
+          src: '/videos/customer-lifecycle-automation-demo.mp4',
+          poster: '/videos/customer-lifecycle-automation-demo-poster.webp',
+          portrait: true,
+        },
+      },
+    ],
   },
   useCases: {
     heading: 'What Business Processes Can You Automate?',

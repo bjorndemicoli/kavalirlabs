@@ -16,7 +16,28 @@ export const salesLeadAutomation = {
       'Capture and qualify leads, automate follow-ups and streamline your sales pipeline with intelligent automation that integrates with your existing CRM and business systems.',
     ],
     trust: ['Lead qualification', 'CRM automation', 'Automated follow-ups'],
-    secondaryAction: 'capabilities',
+    secondaryAction: 'demo',
+  },
+  demos: {
+    heading: 'See Sales & Lead Automation in Action',
+    description: 'Follow a website enquiry from first contact to an accepted quotation.',
+    items: [
+      {
+        title: 'Sales & Lead Automation',
+        description: 'An incoming enquiry triggers lead qualification, a CRM update and a quotation prepared using approved pricing.',
+        features: [
+          'Qualifies the lead against business criteria and alerts the sales team.',
+          'Sends the quotation and follow-up when business rules allow.',
+          'Marks the deal as won after the customer accepts and stops scheduled follow-ups.',
+        ],
+        disclaimer: 'Illustrative demonstration using fictional customer information.',
+        video: {
+          src: '/videos/sales-lead-automation-demo.mp4',
+          poster: '/videos/sales-lead-automation-demo-poster.webp',
+          portrait: true,
+        },
+      },
+    ],
   },
   useCases: {
     heading: 'Turn More Leads Into Customers',

@@ -105,24 +105,6 @@ const structuredData = {
     </div>
   </section>
 
-  {useCases && (
-    <ServiceSection id="use-cases" copy={useCases} dark>
-      <div class="mt-9 grid gap-5 sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
-        {useCases.items.map((item) => (
-          <article class="rounded-2xl border border-slate-blue-400/25 bg-navy-800/60 p-6">
-            {item.icon && (
-              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-400/10 text-teal-400">
-                <Icon name={item.icon} class="h-6 w-6" />
-              </span>
-            )}
-            <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
-            <p class="mt-2 text-base leading-relaxed text-slate-blue-300">{item.description}</p>
-          </article>
-        ))}
-      </div>
-    </ServiceSection>
-  )}
-
   {demos && demos.items.length > 0 && (
     <ServiceSection id="demo" copy={demos} dark focusTarget>
       <div class="mt-9 space-y-10 sm:mt-11">
@@ -147,14 +129,37 @@ const structuredData = {
               </div>
               <div class:list={['lg:col-start-2', portrait ? 'lg:row-start-3' : 'lg:row-start-2']}>
                 <ServiceChecklist items={demo.features} />
+                {demo.supportingText && <p class="mt-5 text-base leading-relaxed text-slate-blue-300">{demo.supportingText}</p>}
                 {demo.disclaimer && <p class="mt-5 text-sm font-medium leading-relaxed text-slate-blue-300">{demo.disclaimer}</p>}
-                {portrait && demo === lastDemo && !process && !security && <ServiceCallout copy={demos.callout} dark stacked />}
+                {demos.callout && portrait && demo === lastDemo && !process && !security && (
+                  <ServiceCallout copy={demos.callout} dark stacked />
+                )}
               </div>
             </article>
           );
         })}
       </div>
-      {!lastDemo?.video?.portrait && !process && !security && <ServiceCallout copy={demos.callout} dark />}
+      {demos.callout && !lastDemo?.video?.portrait && !process && !security && (
+        <ServiceCallout copy={demos.callout} dark />
+      )}
+    </ServiceSection>
+  )}
+
+  {useCases && (
+    <ServiceSection id="use-cases" copy={useCases} dark>
+      <div class="mt-9 grid gap-5 sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
+        {useCases.items.map((item) => (
+          <article class="rounded-2xl border border-slate-blue-400/25 bg-navy-800/60 p-6">
+            {item.icon && (
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-400/10 text-teal-400">
+                <Icon name={item.icon} class="h-6 w-6" />
+              </span>
+            )}
+            <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-slate-blue-300">{item.description}</p>
+          </article>
+        ))}
+      </div>
     </ServiceSection>
   )}
 

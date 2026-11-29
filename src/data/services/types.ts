@@ -40,6 +40,7 @@ export interface ServiceDemo {
   title: string;
   description: string;
   features: readonly string[];
+  supportingText?: string;
   disclaimer?: string;
   video?: DemoVideo;
 }
@@ -64,7 +65,7 @@ export interface ServicePageData {
     items: readonly { title: string; icon: IconName }[];
     note: string;
   };
-  demos?: SectionCopy & { items: readonly ServiceDemo[]; callout: ServiceCallout };
+  demos?: SectionCopy & { items: readonly ServiceDemo[]; callout?: ServiceCallout };
   industries?: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
   faq: SectionCopy & { items: readonly FAQItem[] };
   final: SectionCopy & { description: string; trust: readonly string[]; closing: string };
