@@ -1,9 +1,8 @@
-import { CUSTOM_AI_SOLUTIONS_PATH } from '../site';
+import { serviceNavigation } from '../site';
 import type { ServicePageData } from './types';
 
 export const customAiSolutions = {
-  name: 'Custom AI Solutions & Consulting',
-  path: CUSTOM_AI_SOLUTIONS_PATH,
+  ...serviceNavigation.customAiSolutions,
   seo: {
     title: 'Custom AI Solutions & AI Consulting | Kavalir Labs',
     description:
@@ -80,11 +79,21 @@ export const customAiSolutions = {
         icon: 'sparkles',
         title: 'Custom AI Agents',
         description: 'Build intelligent agents that perform tasks, interact with business systems and coordinate complex operations.',
+        relatedService: {
+          before: 'Connect custom AI solutions with existing business systems through our',
+          service: serviceNavigation.businessProcessAutomation,
+          after: 'services.',
+        },
       },
       {
         icon: 'users',
         title: 'AI Business Assistants',
         description: 'Empower employees with AI assistants that access business knowledge and support everyday tasks.',
+        relatedService: {
+          before: 'Explore how intelligent assistants can improve customer interactions with our',
+          service: serviceNavigation.aiCustomerSupport,
+          after: 'solutions.',
+        },
       },
       {
         icon: 'database',

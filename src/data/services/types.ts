@@ -1,4 +1,5 @@
 import type { IconName } from '../icons';
+import type { ServiceLink } from '../site';
 
 export interface SectionCopy {
   label?: string;
@@ -10,6 +11,11 @@ export interface ServiceItem {
   title: string;
   description: string;
   icon?: IconName;
+  relatedService?: {
+    before: string;
+    service: ServiceLink;
+    after: string;
+  };
 }
 
 export interface ServiceCallout {

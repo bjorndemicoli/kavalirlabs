@@ -1,9 +1,8 @@
-import { SALES_LEAD_AUTOMATION_PATH } from '../site';
+import { serviceNavigation } from '../site';
 import type { ServicePageData } from './types';
 
 export const salesLeadAutomation = {
-  name: 'Sales & Lead Automation',
-  path: SALES_LEAD_AUTOMATION_PATH,
+  ...serviceNavigation.salesLeadAutomation,
   seo: {
     title: 'AI Sales & Lead Automation Services | Kavalir Labs',
     description:
@@ -97,6 +96,11 @@ export const salesLeadAutomation = {
         icon: 'channels',
         title: 'Lead Capture',
         description: 'Automatically collect enquiries from websites, forms, emails and other sales channels.',
+        relatedService: {
+          before: 'Capture customer enquiries across your support channels with our',
+          service: serviceNavigation.aiCustomerSupport,
+          after: 'solutions.',
+        },
       },
       {
         icon: 'target',
@@ -122,6 +126,11 @@ export const salesLeadAutomation = {
         icon: 'flow',
         title: 'Sales Pipeline Automation',
         description: 'Track opportunities, trigger actions and notify your team when attention is required.',
+        relatedService: {
+          before: 'Connect your sales pipeline with customer onboarding and operational workflows through our',
+          service: serviceNavigation.businessProcessAutomation,
+          after: 'services.',
+        },
       },
     ],
   },

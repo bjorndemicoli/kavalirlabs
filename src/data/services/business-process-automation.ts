@@ -1,9 +1,8 @@
-import { BUSINESS_PROCESS_AUTOMATION_PATH } from '../site';
+import { serviceNavigation } from '../site';
 import type { ServicePageData } from './types';
 
 export const businessProcessAutomation = {
-  name: 'Business Process Automation & Integration',
-  path: BUSINESS_PROCESS_AUTOMATION_PATH,
+  ...serviceNavigation.businessProcessAutomation,
   seo: {
     title: 'Business Process Automation & Integration | Kavalir Labs',
     description:
@@ -103,6 +102,11 @@ export const businessProcessAutomation = {
         icon: 'flow',
         title: 'Workflow Automation',
         description: 'Automate repetitive, multi-step business processes across departments and applications.',
+        relatedService: {
+          before: 'Extend business automation into lead management, CRM updates and customer acquisition with our',
+          service: serviceNavigation.salesLeadAutomation,
+          after: 'services.',
+        },
       },
       {
         icon: 'channels',
@@ -118,6 +122,11 @@ export const businessProcessAutomation = {
         icon: 'handoff',
         title: 'Automated Approvals',
         description: 'Route requests, manage approvals and trigger subsequent actions based on business rules.',
+        relatedService: {
+          before: 'Streamline document-heavy workflows with our',
+          service: serviceNavigation.administrativeAutomation,
+          after: 'solutions.',
+        },
       },
       {
         icon: 'chart',

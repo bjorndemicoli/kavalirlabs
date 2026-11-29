@@ -1,9 +1,8 @@
-import { ADMINISTRATIVE_AUTOMATION_PATH } from '../site';
+import { serviceNavigation } from '../site';
 import type { ServicePageData } from './types';
 
 export const administrativeAutomation = {
-  name: 'Administrative & Document Automation',
-  path: ADMINISTRATIVE_AUTOMATION_PATH,
+  ...serviceNavigation.administrativeAutomation,
   seo: {
     title: 'AI Document Processing & Administrative Automation | Kavalir Labs',
     description:
@@ -80,6 +79,11 @@ export const administrativeAutomation = {
         icon: 'clipboard',
         title: 'Intelligent Document Processing',
         description: 'Automatically classify and process invoices, receipts, contracts, forms and other business documents.',
+        relatedService: {
+          before: 'For complex documents and specialised processing requirements, explore our',
+          service: serviceNavigation.customAiSolutions,
+          after: 'services.',
+        },
       },
       {
         icon: 'database',
@@ -105,6 +109,11 @@ export const administrativeAutomation = {
         icon: 'flow',
         title: 'System Integration',
         description: 'Transfer validated information into your existing accounting, ERP and business applications.',
+        relatedService: {
+          before: 'Connect document processing with approvals, data transfers and operational workflows through our',
+          service: serviceNavigation.businessProcessAutomation,
+          after: 'services.',
+        },
       },
     ],
     callout: {

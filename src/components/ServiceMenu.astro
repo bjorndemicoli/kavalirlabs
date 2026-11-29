@@ -1,0 +1,65 @@
+---
+import { serviceNavigation, SERVICES_URL } from '../data/site';
+
+interface Props {
+  mobile?: boolean;
+}
+
+const { mobile = false } = Astro.props;
+const links = [
+  { name: 'Explore All Services', path: SERVICES_URL },
+  ...Object.values(serviceNavigation),
+];
+
+const focusClass =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400';
+---
+
+<details data-service-menu class="group/services relative">
+  <summary
+    class:list={[
+      'flex cursor-pointer list-none items-center gap-2 transition-colors [&::-webkit-details-marker]:hidden',
+      mobile
+        ? 'min-h-11 justify-between rounded-xl px-4 py-3 text-offwhite hover:bg-navy-800 hover:text-teal-300'
+        : 'rounded-sm py-2 text-slate-blue-300 hover:text-offwhite group-open/services:text-offwhite',
+      focusClass,
+    ]}
+  >
+    Services
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="h-4 w-4 shrink-0 group-open/services:rotate-180 motion-safe:transition-transform"
+    >
+      <path d="m5.5 8 4.5 4.5L14.5 8" />
+    </svg>
+  </summary>
+  <ul
+    role="list"
+    class:list={[
+      mobile
+        ? 'ml-4 border-l border-slate-blue-400/30 py-1 pl-2'
+        : 'absolute left-0 top-full mt-3 max-h-[calc(100dvh-6rem)] w-80 overflow-y-auto overscroll-contain rounded-2xl border border-slate-blue-500/30 bg-navy-950 p-2 shadow-2xl shadow-black/40',
+    ]}
+  >
+    {links.map(({ name, path }, index) => (
+      <li class:list={[index === 0 && 'mb-1 border-b border-slate-blue-400/25 pb-1']}>
+        <a
+          href={path}
+          aria-current={Astro.url.pathname === path ? 'page' : undefined}
+          class:list={[
+            'flex min-h-11 items-center rounded-lg px-3 py-2 text-sm leading-5 text-offwhite transition-colors hover:bg-navy-800 hover:text-teal-300 aria-[current=page]:text-teal-300',
+            focusClass,
+          ]}
+        >
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>

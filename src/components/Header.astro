@@ -1,10 +1,10 @@
 ---
 // Site header with the main menu. It stays at the top of the screen while scrolling.
 // Links start with "/" so they also work from the privacy policy and 404 pages.
-import { CONTACT_URL, SERVICES_URL } from '../data/site';
+import { CONTACT_URL } from '../data/site';
+import ServiceMenu from './ServiceMenu.astro';
 
 const links = [
-  { href: SERVICES_URL, label: 'Services' },
   { href: '/#how-it-works', label: 'How It Works' },
   { href: '/#why-kavalir-labs', label: 'Why Us' },
   { href: '/#faq', label: 'FAQ' },
@@ -24,6 +24,7 @@ const focusClass =
     {/* Links in the bar from 1024px wide */}
     <nav aria-label="Main" class="hidden lg:block">
       <ul role="list" class="flex items-center gap-9 text-sm font-medium">
+        <li><ServiceMenu /></li>
         {
           links.map((link) => (
             <li>
@@ -91,9 +92,10 @@ const focusClass =
 
         <nav
           aria-label="Main"
-          class="absolute right-0 top-full mt-3 w-60 rounded-2xl border border-slate-blue-500/30 bg-navy-950 p-2 shadow-2xl shadow-black/40"
+          class="absolute right-0 top-full mt-3 max-h-[calc(100dvh-5.5rem)] w-72 max-w-[calc(100vw-3rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-blue-500/30 bg-navy-950 p-2 shadow-2xl shadow-black/40"
         >
           <ul role="list" class="text-base font-medium">
+            <li><ServiceMenu mobile /></li>
             {
               links.map((link) => (
                 <li>
@@ -117,21 +119,29 @@ const focusClass =
 </header>
 
 <script>
-  // Closing behaviour for the small-screen menu: after choosing a link, on Escape,
-  // and when clicking or tapping anywhere outside it.
-  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
-  if (menu) {
-    menu.addEventListener('click', (event) => {
-      if ((event.target as HTMLElement).closest('a')) menu.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
-    });
-  }
+  // Native disclosures handle opening and expanded state. Close the inner
+  // Services disclosure first when Escape is pressed in the mobile menu.
+  const serviceMenus = [...document.querySelectorAll<HTMLDetailsElement>('[data-service-menu]')];
+  const mobileMenu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  const menus = mobileMenu ? [...serviceMenus, mobileMenu] : serviceMenus;
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const destination = target.closest('a[href]');
+    for (const menu of menus) {
+      if (menu.open && (destination || !menu.contains(target))) menu.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    const menu = menus.find((item) => item.open && item.getClientRects().length > 0);
+    if (!menu) return;
+
+    if (menu.contains(document.activeElement)) menu.querySelector<HTMLElement>(':scope > summary')?.focus();
+    menu.open = false;
+  });
 </script>

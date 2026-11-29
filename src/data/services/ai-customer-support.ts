@@ -1,9 +1,8 @@
-import { AI_CUSTOMER_SUPPORT_PATH } from '../site';
+import { serviceNavigation } from '../site';
 import type { ServicePageData } from './types';
 
 export const aiCustomerSupport = {
-  name: 'AI Customer Support & Receptionists',
-  path: AI_CUSTOMER_SUPPORT_PATH,
+  ...serviceNavigation.aiCustomerSupport,
   seo: {
     title: 'AI Customer Support & Receptionists | Kavalir Labs',
     description:
@@ -59,6 +58,11 @@ export const aiCustomerSupport = {
         icon: 'phone',
         title: 'AI Receptionists & Voice Agents',
         description: 'Handle incoming calls, answer questions and capture customer requests around the clock.',
+        relatedService: {
+          before: 'Turn customer enquiries into qualified sales opportunities with our',
+          service: serviceNavigation.salesLeadAutomation,
+          after: 'solutions.',
+        },
       },
       {
         icon: 'calendar',
@@ -69,6 +73,11 @@ export const aiCustomerSupport = {
         icon: 'mail',
         title: 'Customer Support Automation',
         description: 'Handle routine enquiries, order updates and frequently asked questions.',
+        relatedService: {
+          before: 'For more specialised customer interactions and business requirements, explore our',
+          service: serviceNavigation.customAiSolutions,
+          after: 'services.',
+        },
       },
       {
         icon: 'handoff',

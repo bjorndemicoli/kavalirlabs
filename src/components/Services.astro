@@ -1,12 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import {
-  ADMINISTRATIVE_AUTOMATION_PATH,
-  AI_CUSTOMER_SUPPORT_PATH,
-  BUSINESS_PROCESS_AUTOMATION_PATH,
-  CUSTOM_AI_SOLUTIONS_PATH,
-  SALES_LEAD_AUTOMATION_PATH,
-} from '../data/site';
+import { serviceNavigation } from '../data/site';
 
 // Section 3: Our Services
 // The label, heading, service names, descriptions, examples and the closing message
@@ -14,8 +8,8 @@ import {
 const services = [
   {
     icon: 'chat',
-    title: 'AI Customer Support & Receptionists',
-    href: AI_CUSTOMER_SUPPORT_PATH,
+    title: serviceNavigation.aiCustomerSupport.name,
+    href: serviceNavigation.aiCustomerSupport.path,
     description:
       'Automate customer enquiries, telephone calls and appointment bookings with AI chatbots, intelligent receptionists and voice agents that operate around the clock.',
     capabilities: [
@@ -26,8 +20,8 @@ const services = [
   },
   {
     icon: 'clipboard',
-    title: 'Administrative & Document Automation',
-    href: ADMINISTRATIVE_AUTOMATION_PATH,
+    title: serviceNavigation.administrativeAutomation.name,
+    href: serviceNavigation.administrativeAutomation.path,
     description:
       'Reduce manual administrative work through intelligent document processing, automated data extraction and streamlined back-office operations.',
     capabilities: [
@@ -38,8 +32,8 @@ const services = [
   },
   {
     icon: 'trend',
-    title: 'Sales & Lead Automation',
-    href: SALES_LEAD_AUTOMATION_PATH,
+    title: serviceNavigation.salesLeadAutomation.name,
+    href: serviceNavigation.salesLeadAutomation.path,
     description:
       'Convert more opportunities into sales by automating lead qualification, CRM processes and customer follow-ups.',
     capabilities: [
@@ -50,8 +44,8 @@ const services = [
   },
   {
     icon: 'flow',
-    title: 'Business Process Automation & Integration',
-    href: BUSINESS_PROCESS_AUTOMATION_PATH,
+    title: serviceNavigation.businessProcessAutomation.name,
+    href: serviceNavigation.businessProcessAutomation.path,
     description:
       'Streamline business operations by connecting existing systems, automating repetitive workflows and eliminating unnecessary manual tasks.',
     capabilities: [
@@ -62,8 +56,8 @@ const services = [
   },
   {
     icon: 'chip',
-    title: 'Custom AI Solutions & Consulting',
-    href: CUSTOM_AI_SOLUTIONS_PATH,
+    title: serviceNavigation.customAiSolutions.name,
+    href: serviceNavigation.customAiSolutions.path,
     description:
       'Unlock new business opportunities with custom AI development, intelligent agents and expert AI consulting tailored to your specific requirements.',
     capabilities: [

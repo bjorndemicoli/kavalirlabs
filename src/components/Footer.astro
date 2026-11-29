@@ -1,5 +1,7 @@
 ---
 // Site footer, shown on every page.
+import { serviceNavigation } from '../data/site';
+
 const year = new Date().getFullYear();
 const email = 'info@kavalirlabs.com';
 const linkClass =
@@ -8,7 +10,7 @@ const linkClass =
 
 <footer class="border-t border-slate-blue-500/20 bg-navy-950 text-slate-blue-300">
   <div
-    class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-center sm:justify-between"
+    class="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_auto]"
   >
     <div>
       <a
@@ -21,8 +23,25 @@ const linkClass =
       <p class="mt-1 text-sm">&copy; {year} Kavalir Labs</p>
     </div>
 
-    <nav aria-label="Footer">
-      <ul role="list" class="flex flex-col gap-2 text-sm sm:flex-row sm:gap-8">
+    <nav aria-labelledby="footer-services-heading" class="sm:col-start-2 sm:row-span-2 lg:row-span-1">
+      <h2 id="footer-services-heading" class="mb-3 font-display text-base font-semibold text-offwhite">Services</h2>
+      <ul role="list" class="space-y-1 text-sm">
+        {Object.values(serviceNavigation).map(({ name, path }) => (
+          <li>
+            <a
+              href={path}
+              aria-current={Astro.url.pathname === path ? 'page' : undefined}
+              class:list={[linkClass, 'aria-[current=page]:text-teal-300']}
+            >
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Footer" class="sm:col-start-1 sm:row-start-2 lg:col-start-3 lg:row-start-1">
+      <ul role="list" class="flex flex-col gap-2 text-sm">
         <li><a href="/privacy/" class={linkClass}>Privacy Policy</a></li>
         <li><a href={`mailto:${email}`} class={linkClass}>{email}</a></li>
       </ul>

@@ -25,7 +25,7 @@ const itemClasses = {
 ---
 
 <ul role="list" class:list={['mt-9 grid sm:mt-11', gridClasses[layout]]}>
-  {items.map(({ title, description, icon }) => (
+  {items.map(({ title, description, icon, relatedService }) => (
     <li class={itemClasses[layout]}>
       {icon && (
         <span class:list={[
@@ -40,6 +40,20 @@ const itemClasses = {
         <p class:list={['mt-2 text-base leading-relaxed', dark ? 'text-slate-blue-300' : 'text-slate-blue-600']}>
           {description}
         </p>
+        {relatedService && (
+          <p class:list={['mt-3 text-base leading-relaxed', dark ? 'text-slate-blue-300' : 'text-slate-blue-600']}>
+            {relatedService.before}{' '}
+            <a
+              href={relatedService.service.path}
+              class:list={[
+                'rounded-sm font-semibold underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4',
+                dark
+                  ? 'text-teal-300 hover:text-offwhite focus-visible:outline-teal-300'
+                  : 'text-teal-700 hover:text-navy-900 focus-visible:outline-teal-700',
+              ]}
+            >{relatedService.service.name}</a>{' '}{relatedService.after}
+          </p>
+        )}
       </div>
     </li>
   ))}
