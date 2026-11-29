@@ -8,70 +8,59 @@ import { AI_CUSTOMER_SUPPORT_PATH } from '../data/site';
 const services = [
   {
     icon: 'chat',
-    title: 'AI Customer Support',
+    title: 'AI Customer Support & Receptionists',
     href: AI_CUSTOMER_SUPPORT_PATH,
     description:
-      'AI chatbots and intelligent customer support agents that answer enquiries around the clock and escalate complex requests to your team.',
-    examples: [
-      'Replies to frequent questions',
-      'Order and booking updates',
-      'Handover to your team when needed',
+      'Automate customer enquiries, telephone calls and appointment bookings with AI chatbots, intelligent receptionists and voice agents that operate around the clock.',
+    capabilities: [
+      'AI chatbots and voice agents',
+      'Customer enquiries and appointment booking',
+      'Intelligent escalation to your team',
     ],
   },
   {
     icon: 'clipboard',
-    title: 'Administrative Automation',
+    title: 'Administrative & Document Automation',
     description:
-      'Automate repetitive administrative tasks, intelligent document processing, data entry and reporting to reduce manual workloads.',
-    examples: [
-      'Invoice and receipt processing',
-      'Data entry between systems',
-      'Appointment and payment reminders',
+      'Reduce manual administrative work through intelligent document processing, automated data extraction and streamlined back-office operations.',
+    capabilities: [
+      'Invoice and document processing',
+      'Data extraction and validation',
+      'Email processing and reporting',
     ],
   },
   {
     icon: 'trend',
     title: 'Sales & Lead Automation',
     description:
-      'Automate lead capture, qualification, customer follow-ups and CRM workflows to convert more opportunities into sales.',
-    examples: [
-      'Fast first replies to new leads',
-      'Automatic follow-up messages',
-      'Quote requests logged and tracked',
-    ],
-  },
-  {
-    icon: 'sparkles',
-    title: 'AI Business Assistants',
-    description:
-      'Custom AI assistants that access your business knowledge, analyse information, generate documents and support everyday operations.',
-    examples: [
-      'Answers from your own documents',
-      'First drafts of emails and reports',
-      'Summaries of meetings and documents',
+      'Convert more opportunities into sales by automating lead qualification, CRM processes and customer follow-ups.',
+    capabilities: [
+      'Lead capture and qualification',
+      'CRM and sales pipeline automation',
+      'Automated follow-ups and proposals',
     ],
   },
   {
     icon: 'flow',
-    title: 'Workflow Automation',
+    title: 'Business Process Automation & Integration',
     description:
-      'Connect your existing applications through system integrations and automated workflows that eliminate repetitive manual tasks.',
-    examples: [
-      'Forms that update your spreadsheets',
-      'Tasks created from incoming emails',
-      'Approvals sent to the right person',
+      'Streamline business operations by connecting existing systems, automating repetitive workflows and eliminating unnecessary manual tasks.',
+    capabilities: [
+      'End-to-end workflow automation',
+      'API, ERP and system integrations',
+      'Automated approvals and data synchronisation',
     ],
   },
   {
     icon: 'chip',
-    title: 'Custom AI Solutions',
+    title: 'Custom AI Solutions & Consulting',
     description:
-      'Purpose-built AI applications, intelligent agents and custom software solutions designed around your unique business requirements.',
-    examples: [
-      'Custom AI agents and applications',
-      'Intelligent data analysis and decision support',
-      'Advanced system and API integrations',
-      'End-to-end business process automation',
+      'Unlock new business opportunities with custom AI development, intelligent agents and expert AI consulting tailored to your specific requirements.',
+    capabilities: [
+      'Custom AI agents and business assistants',
+      'AI-powered analytics and knowledge management',
+      'Private AI deployments and bespoke applications',
+      'AI strategy and implementation',
     ],
   },
 ] as const;
@@ -88,24 +77,29 @@ const services = [
         AI Automation Services for <span class="text-teal-400">Modern Businesses</span>
       </h2>
       <p class="mt-6 max-w-4xl text-pretty text-lg leading-relaxed text-slate-blue-300">
-        From business process automation and AI consulting to custom AI development and system integration, we build solutions tailored to your operations, regardless of your industry or business size.
+        From customer support and document processing to business process automation, system integration and custom AI development, we design solutions that address your business challenges and deliver measurable results.
       </p>
     </div>
 
     {/*
-      Six service cards, then the "something else" message as a strip across the full
-      width. One column on phones, two from 768px, three from 1024px. Each service card
-      is a subgrid spanning four
-      rows (icon, name, description, examples) so those parts line up across a row
-      even when one card's text wraps onto more lines than its neighbour's.
+      Five service cards, then the "something else" message as a strip across the full
+      width. One column on phones, two from 768px, three from 1024px. The final card row
+      is centered, and subgrid rows keep card content aligned despite different wrapping.
     */}
-    <ul role="list" class="mt-16 grid gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-8">
+    <ul
+      role="list"
+      class="mt-16 grid gap-6 md:grid-cols-4 lg:mt-20 lg:grid-cols-6 lg:gap-8"
+    >
       {
         services.map((service, index) => (
           <li
             data-reveal
             style={`--reveal-delay: ${(index % 3) * 100}ms`}
-            class="row-span-4 grid grid-rows-subgrid gap-y-0 rounded-2xl border border-slate-blue-500/25 bg-navy-800/60 p-8"
+            class:list={[
+              'row-span-4 grid grid-rows-subgrid gap-y-0 rounded-2xl border border-slate-blue-500/25 bg-navy-800/60 p-8 md:col-span-2 lg:col-span-2',
+              index === 3 && 'lg:col-start-2',
+              index === 4 && 'md:col-start-2 lg:col-start-4',
+            ]}
           >
             <div
               aria-hidden="true"
@@ -119,10 +113,10 @@ const services = [
             <p class="mt-3 text-base leading-relaxed text-slate-blue-300">{service.description}</p>
             <div class="mt-6 border-t border-slate-blue-500/25 pt-6">
               <ul role="list" class="space-y-3">
-                {service.examples.map((example) => (
+                {service.capabilities.map((capability) => (
                   <li class="flex gap-3 text-sm leading-6 text-offwhite">
                     <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-teal-400" />
-                    <span>{example}</span>
+                    <span>{capability}</span>
                   </li>
                 ))}
               </ul>
@@ -140,14 +134,14 @@ const services = [
       }
 
       {/* The client's closing message, across the full width, linking to the contact section. */}
-      <li data-reveal class="md:col-span-2 lg:col-span-3">
+      <li data-reveal class="md:col-span-4 lg:col-span-6">
         <a
           href="#contact"
           class="group flex items-center justify-between gap-6 rounded-2xl border border-dashed border-teal-400/50 p-8 transition-colors hover:border-teal-400 hover:bg-teal-400/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
         >
           <span class="block">
             <span class="block text-balance font-display text-2xl font-semibold leading-snug tracking-tight text-offwhite">Have something else in mind?</span>{' '}
-            <span class="mt-2 block text-base leading-relaxed text-slate-blue-300">We build custom AI solutions too.</span>
+            <span class="mt-2 block text-base leading-relaxed text-slate-blue-300">We build solutions around your business.</span>
           </span>
           <span
             aria-hidden="true"
