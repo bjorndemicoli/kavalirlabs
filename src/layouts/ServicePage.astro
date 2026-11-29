@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { seo, hero, benefits, capabilities, process, security, demos, faq, final } = service;
+const { seo, hero, benefits, capabilities, useCases, process, security, demos, faq, final } = service;
 const lastDemo = demos?.items.at(-1);
 const canonical = new URL(service.path, Astro.site);
 const breadcrumbs = [
@@ -94,6 +94,9 @@ const structuredData = {
       <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
         <ServiceAction action="consultation" label="Book a Free Consultation" variant="primary" />
         {demos && demos.items.length > 0 && <ServiceAction action="demo" label="See It in Action" />}
+        {hero.secondaryAction === 'capabilities' && (
+          <ServiceAction action="capabilities" label="Explore Our Capabilities" />
+        )}
       </div>
 
       <div class="mt-9 border-t border-slate-blue-400/30 pt-5">
@@ -101,6 +104,24 @@ const structuredData = {
       </div>
     </div>
   </section>
+
+  {useCases && (
+    <ServiceSection id="use-cases" copy={useCases} dark>
+      <div class="mt-9 grid gap-5 sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
+        {useCases.items.map((item) => (
+          <article class="rounded-2xl border border-slate-blue-400/25 bg-navy-800/60 p-6">
+            {item.icon && (
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-400/10 text-teal-400">
+                <Icon name={item.icon} class="h-6 w-6" />
+              </span>
+            )}
+            <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-slate-blue-300">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </ServiceSection>
+  )}
 
   {demos && demos.items.length > 0 && (
     <ServiceSection id="demo" copy={demos} dark focusTarget>

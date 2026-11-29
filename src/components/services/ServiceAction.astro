@@ -2,7 +2,7 @@
 import { CALENDLY_URL, CONTACT_URL } from '../../data/site';
 
 interface Props {
-  action: 'consultation' | 'contact' | 'demo';
+  action: 'consultation' | 'contact' | 'demo' | 'capabilities';
   label?: string;
   variant?: 'primary' | 'outline' | 'light';
 }
@@ -12,6 +12,7 @@ const links = {
   consultation: { href: CALENDLY_URL, label: 'Book a free consultation' },
   contact: { href: CONTACT_URL, label: 'Contact us' },
   demo: { href: '#demo', label: 'See it in action' },
+  capabilities: { href: '#capabilities', label: 'Explore our capabilities' },
 };
 const styles = {
   primary: 'border-teal-400 bg-teal-400 text-navy-950 hover:border-teal-300 hover:bg-teal-300 focus-visible:outline-teal-300',

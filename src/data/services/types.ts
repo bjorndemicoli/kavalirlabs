@@ -53,9 +53,11 @@ export interface ServicePageData {
     heading: string;
     description: readonly string[];
     trust: readonly string[];
+    secondaryAction?: 'demo' | 'capabilities';
   };
   benefits: SectionCopy & { items: readonly ServiceItem[] };
   capabilities: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
+  useCases?: SectionCopy & { items: readonly ServiceItem[] };
   process?: SectionCopy & { items: readonly ServiceItem[] };
   security?: SectionCopy & { items: readonly string[] };
   integrations?: SectionCopy & {
