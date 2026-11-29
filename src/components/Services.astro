@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { AI_CUSTOMER_SUPPORT_PATH } from '../data/site';
+import { ADMINISTRATIVE_AUTOMATION_PATH, AI_CUSTOMER_SUPPORT_PATH } from '../data/site';
 
 // Section 3: Our Services
 // The label, heading, service names, descriptions, examples and the closing message
@@ -21,6 +21,7 @@ const services = [
   {
     icon: 'clipboard',
     title: 'Administrative & Document Automation',
+    href: ADMINISTRATIVE_AUTOMATION_PATH,
     description:
       'Reduce manual administrative work through intelligent document processing, automated data extraction and streamlined back-office operations.',
     capabilities: [
