@@ -56,6 +56,8 @@ export interface ServicePageData {
   };
   benefits: SectionCopy & { items: readonly ServiceItem[] };
   capabilities: SectionCopy & { items: readonly ServiceItem[]; callout: ServiceCallout };
+  process?: SectionCopy & { items: readonly ServiceItem[] };
+  security?: SectionCopy & { items: readonly string[] };
   integrations?: SectionCopy & {
     items: readonly { title: string; icon: IconName }[];
     note: string;

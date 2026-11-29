@@ -2,270 +2,174 @@ import { AI_CUSTOMER_SUPPORT_PATH } from '../site';
 import type { ServicePageData } from './types';
 
 export const aiCustomerSupport = {
-  name: 'AI Customer Support',
+  name: 'AI Customer Support & Receptionists',
   path: AI_CUSTOMER_SUPPORT_PATH,
   seo: {
-    title: 'AI Customer Support & Chatbots Malta | Kavalir Labs',
+    title: 'AI Customer Support & Receptionists | Kavalir Labs',
     description:
-      'Custom AI customer support, chatbots and AI receptionists for businesses in Malta and worldwide. Automate enquiries, bookings and routine support 24/7.',
+      'Automate customer enquiries, calls and bookings with AI chatbots, receptionists and voice agents. Custom AI customer support solutions built for your business.',
   },
   hero: {
-    label: 'AI Customer Support',
-    heading: 'AI customer support that works around the clock.',
+    label: 'Never miss a customer opportunity.',
+    heading: 'AI Customer Support & Receptionists',
     description: [
-      'Deliver faster, smarter customer support with AI-powered assistants that answer questions, capture booking requests and handle routine enquiries — 24/7.',
-      'Kavalir Labs builds AI customer support solutions for businesses in Malta and worldwide, designed around your existing systems and the way your team works.',
+      'Handle customer enquiries, telephone calls and appointment bookings around the clock with AI chatbots and intelligent receptionists that integrate with your existing business systems.',
     ],
-    trust: ['24/7 availability', 'Security-focused', 'Custom integrations'],
+    trust: ['Customer enquiries', 'Appointment booking', 'System integrations'],
   },
   benefits: {
     label: 'Business Benefits',
-    heading: 'Faster customer support. Less work for your team.',
-    description: 'Give your customers the support they need while freeing your team to focus on work that matters.',
+    heading: 'Better Customer Service. Less Manual Work.',
+    description: 'Improve response times and reduce repetitive work while keeping your team available for customers who need human attention.',
     items: [
       {
         icon: 'clock',
-        title: 'Available around the clock',
-        description: 'Respond to customer enquiries outside business hours, including weekends and public holidays.',
+        title: '24/7 availability',
+        description: 'Respond to customers even outside business hours.',
       },
       {
         icon: 'bolt',
-        title: 'Faster response times',
-        description: 'Provide immediate answers to common questions without making customers wait.',
-      },
-      {
-        icon: 'coins',
-        title: 'Lower operational costs',
-        description: 'Reduce the time and resources spent handling repetitive customer enquiries.',
-      },
-      {
-        icon: 'users',
-        title: 'Reduced team workload',
-        description: 'Free your employees from routine support tasks so they can focus on more complex customer needs.',
+        title: 'Faster responses',
+        description: 'Answer common enquiries without unnecessary delays.',
       },
       {
         icon: 'target',
-        title: 'Capture more opportunities',
-        description: 'Collect customer details and booking requests, even when your team is unavailable.',
+        title: 'Fewer missed opportunities',
+        description: 'Capture enquiries and booking requests automatically.',
       },
       {
-        icon: 'trend',
-        title: 'Scale without increasing headcount',
-        description: 'Handle growing enquiry volumes without proportionally increasing your support team.',
+        icon: 'users',
+        title: 'Reduced workload',
+        description: 'Free your team to focus on customers who need human attention.',
       },
     ],
   },
   capabilities: {
     label: 'Capabilities',
-    heading: 'AI chatbots, receptionists and automated support workflows.',
+    heading: 'AI Customer Support Solutions Built Around Your Business',
     description:
-      'From answering simple questions to executing complex workflows, we build AI customer support solutions around your business requirements.',
+      'Combine AI customer support capabilities to create a solution around your customers, processes and existing systems.',
     items: [
       {
         icon: 'chat',
-        title: 'Intelligent customer enquiries',
-        description: 'Answer questions using your business knowledge, product information, policies and documentation.',
-      },
-      {
-        icon: 'calendar',
-        title: 'Appointment scheduling',
-        description: 'Check availability, schedule appointments, manage cancellations and send reminders.',
+        title: 'AI Chatbots',
+        description: 'Answer customer enquiries across websites, messaging platforms and existing support channels.',
       },
       {
         icon: 'phone',
-        title: 'AI voice receptionists',
-        description: 'Handle incoming calls, respond to enquiries and route customers to the appropriate team.',
+        title: 'AI Receptionists & Voice Agents',
+        description: 'Handle incoming calls, answer questions and capture customer requests around the clock.',
+      },
+      {
+        icon: 'calendar',
+        title: 'Appointment Booking',
+        description: 'Automate bookings, availability checks, confirmations and reminders.',
       },
       {
         icon: 'mail',
-        title: 'Email support automation',
-        description: 'Classify incoming emails, generate responses and automate routine support requests.',
-      },
-      {
-        icon: 'channels',
-        title: 'Multi-channel support',
-        description: 'Support customers across websites, WhatsApp, email and other communication channels.',
-      },
-      {
-        icon: 'database',
-        title: 'Real-time business information',
-        description: 'Retrieve order statuses, product availability, customer records and other live business data.',
-      },
-      {
-        icon: 'flow',
-        title: 'Automated support workflows',
-        description: 'Create support tickets, update CRM records, process requests and trigger business actions.',
+        title: 'Customer Support Automation',
+        description: 'Handle routine enquiries, order updates and frequently asked questions.',
       },
       {
         icon: 'handoff',
-        title: 'Intelligent human escalation',
-        description: 'Transfer complex or sensitive enquiries to your team with the relevant conversation context.',
+        title: 'Human Escalation',
+        description: 'Transfer complex or sensitive enquiries to your team with the relevant context.',
       },
       {
-        icon: 'globe',
-        title: 'Multilingual support',
-        description: 'Communicate with customers in multiple languages without requiring a dedicated support team for each.',
-      },
-      {
-        icon: 'chart',
-        title: 'Analytics and insights',
-        description: 'Identify recurring customer questions, monitor support performance and uncover opportunities for improvement.',
+        icon: 'database',
+        title: 'System Integration',
+        description: 'Connect customer interactions with your existing CRM, calendar and business applications.',
       },
     ],
     callout: {
-      heading: 'Your business is unique. Your AI solution should be too.',
-      description: 'These are just some of the possibilities. We design custom solutions around your processes, systems and business objectives.',
+      heading: 'Need a solution for a specific process?',
+      description: 'We design AI customer support around your processes, approved information and existing systems.',
       action: 'Discuss your requirements',
     },
   },
-  integrations: {
-    heading: 'AI support that connects to the tools you already use.',
-    description: 'Connect your AI customer support solution with your existing business systems, without unnecessarily replacing your technology.',
+  process: {
+    heading: 'How AI Customer Support Works',
+    description: 'A clear process keeps customer interactions useful, controlled and easy for your team to oversee.',
     items: [
-      { icon: 'users', title: 'CRM systems' },
-      { icon: 'calendar', title: 'Booking systems' },
-      { icon: 'cart', title: 'E-commerce platforms' },
-      { icon: 'headset', title: 'Helpdesk platforms' },
-      { icon: 'database', title: 'Databases and APIs' },
-      { icon: 'channels', title: 'Communication tools' },
+      { icon: 'chat', title: '01 — Receive', description: 'A customer contacts your business through chat, phone or messaging.' },
+      { icon: 'sparkles', title: '02 — Understand', description: 'AI interprets the enquiry using your business knowledge and approved information.' },
+      { icon: 'flow', title: '03 — Respond & Act', description: 'Provide relevant answers, capture requests or complete authorised actions.' },
+      { icon: 'handoff', title: '04 — Escalate', description: 'Refer enquiries requiring human judgement to your team.' },
     ],
-    note: "Integration capabilities depend on the availability of suitable interfaces, permissions and access to the client's existing systems.",
+  },
+  security: {
+    heading: 'Reliable AI Customer Support. Human Control.',
+    description: 'Our AI customer support solutions use approved business information, secure integrations and guardrails to handle customer interactions reliably while keeping your team in control.',
+    items: [
+      'Responses grounded in your business knowledge.',
+      'Human escalation for complex enquiries.',
+      'Secure data handling and access controls.',
+      'Ongoing monitoring and maintenance.',
+    ],
   },
   demos: {
     label: 'See It in Action',
-    heading: 'How an AI receptionist handles customer enquiries.',
-    description: 'See how an AI-powered receptionist handles customer enquiries, captures booking requests and works alongside your team.',
+    heading: 'See AI Customer Support in Action',
+    description: 'See how an AI receptionist handles customer enquiries, captures booking requests and escalates questions when human assistance is needed.',
     items: [
       {
-        title: 'AI receptionist for a dental clinic',
-        description: 'A potential customer contacts a dental clinic outside working hours. Instead of waiting until the next business day, they receive immediate assistance.',
+        title: 'AI receptionist demonstration',
+        description: 'In this fictional dental clinic demonstration, a potential customer asks about opening hours and requests an appointment. The receptionist answers using the business information it was given, captures the appointment request and identifies when human assistance is needed.',
         features: [
-          'Answers questions using existing business information.',
+          'Answers questions using approved business information.',
           'Captures appointment requests and customer details.',
           'Forwards relevant information to the team.',
           'Escalates enquiries when human assistance is required.',
         ],
-        disclaimer: 'The clinic is fictional. The AI responses are real.',
+        disclaimer: 'Demonstration using a fictional business. The AI interactions are real.',
         video: {
           src: '/videos/ai-receptionist-demo.mp4',
           poster: '/videos/ai-receptionist-demo-poster.webp',
           portrait: true,
-          // First public deployment containing the recording (commit 5df294d).
-          uploadDate: '2026-11-27',
-          duration: 'PT1M1.275S',
         },
       },
     ],
     callout: {
-      heading: 'Imagine what this could do for your business.',
-      description: 'Every solution is customised to your business, your customers and your existing systems.',
+      heading: 'Explore AI customer support for your business.',
+      description: 'We can design a solution around your customer journeys and existing systems.',
       action: 'Discuss your use case',
-    },
-  },
-  industries: {
-    label: 'Industry Use Cases',
-    heading: 'Customer support built for the way your industry works.',
-    description: 'From small businesses to large enterprises, we design AI customer support solutions around the way your organisation operates.',
-    items: [
-      {
-        title: 'Healthcare & Clinics',
-        description: 'Handle patient enquiries, appointment scheduling, reminders and general practice information.',
-      },
-      {
-        title: 'Real Estate',
-        description: 'Answer property enquiries, qualify prospective buyers and tenants, and arrange property viewings.',
-      },
-      {
-        title: 'Hospitality & Tourism',
-        description: 'Manage guest enquiries, reservation requests, service information and multilingual support.',
-      },
-      {
-        title: 'Retail & E-commerce',
-        description: 'Answer product questions, track orders, handle return requests and provide personalised assistance.',
-      },
-      {
-        title: 'Professional Services',
-        description: 'Qualify prospective clients, schedule consultations and respond to routine service enquiries.',
-      },
-      {
-        title: 'Financial Services & Insurance',
-        description: 'Handle general service enquiries, collect information securely and route sensitive requests to qualified staff.',
-      },
-      {
-        title: 'Gaming & iGaming',
-        description: 'Handle routine account enquiries, explain platform features and escalate sensitive or responsible gaming matters.',
-      },
-      {
-        title: 'Logistics & Transportation',
-        description: 'Provide shipment updates, delivery information and automated customer notifications.',
-      },
-      {
-        title: 'Education & Training',
-        description: 'Answer course enquiries, assist with enrolment and provide student support.',
-      },
-    ],
-    callout: {
-      heading: "Don't see your industry?",
-      description: 'Our solutions are not limited to specific industries. If your business handles customer enquiries, repetitive support tasks or complex customer workflows, we can help you explore what can be automated.',
-      action: "Let's discuss your business",
     },
   },
   faq: {
     label: 'Frequently Asked Questions',
-    heading: 'Answers about pricing, setup and ongoing support.',
-    description: 'Everything you need to know about implementing AI customer support in your business.',
+    heading: 'Frequently Asked Questions About AI Customer Support',
+    description: 'Find answers to common questions about AI receptionists, integrations, escalation and deployment.',
     items: [
       {
-        question: 'What is AI customer support?',
-        answer: ['AI customer support uses artificial intelligence to handle customer enquiries, provide information, execute routine tasks and assist your team. It can operate across websites, email, phone, WhatsApp and other communication channels.'],
+        question: 'What is an AI receptionist?',
+        answer: ['An AI receptionist handles customer enquiries, answers questions, captures booking requests and can manage incoming calls without requiring constant human involvement.'],
       },
       {
-        question: 'How much does an AI customer support solution cost?',
-        answer: ['Pricing depends on the complexity of your requirements, integrations and expected usage. We offer tailored solutions for businesses of different sizes and provide transparent pricing following an initial consultation.'],
+        question: 'Can AI customer support integrate with our existing software?',
+        answer: ['Yes. We design solutions around your existing CRM, booking systems, calendars and communication platforms, subject to integration compatibility.'],
       },
       {
-        question: 'Can AI integrate with my existing business systems?',
-        answer: ['Yes, where technically supported. We design solutions that integrate with existing CRM platforms, booking systems, databases, helpdesk software and other business applications.'],
-      },
-      {
-        question: 'Will AI replace my customer support team?',
-        answer: ['Our solutions are designed to complement your team by automating repetitive tasks, allowing employees to focus on complex enquiries and higher-value work.'],
-      },
-      {
-        question: 'What happens if the AI cannot answer a question?',
-        answer: ['We implement configurable safeguards and escalation mechanisms that allow the AI to transfer enquiries to your team rather than provide unsupported answers.'],
-      },
-      {
-        question: 'Is my customer data secure and GDPR compliant?',
-        answer: ['We design solutions with security and data protection in mind, including access controls, data minimisation and configurable retention policies. GDPR requirements are assessed according to your specific implementation.'],
+        question: 'What happens when the AI cannot answer a question?',
+        answer: ['The AI can escalate the enquiry to your team with the relevant conversation context rather than providing unreliable answers.'],
       },
       {
         question: 'Can AI customer support handle multiple languages?',
-        answer: ['Yes. Solutions can support multiple languages, including English and Maltese, subject to language-specific accuracy testing and your business requirements.'],
+        answer: ['Yes. Multilingual support can be configured according to your customers\' needs, with language accuracy tested before deployment.'],
       },
       {
-        question: 'How long does implementation take?',
-        answer: ['Implementation timelines depend on the scope, complexity and required integrations. Simpler solutions can be delivered relatively quickly, while more advanced enterprise implementations require additional development and testing.'],
+        question: 'How much does an AI receptionist cost?',
+        answer: ['Pricing depends on your requirements, communication channels, integrations and usage. We provide a tailored proposal following a free consultation.'],
       },
       {
-        question: 'Can the AI perform actions rather than just answer questions?',
-        answer: ['Yes. Depending on your requirements and system integrations, AI can schedule appointments, update customer records, create support tickets and execute automated business workflows.'],
-      },
-      {
-        question: 'Do you provide ongoing maintenance and support?',
-        answer: ['Yes. We offer ongoing support, monitoring, maintenance and improvements to help your solution remain reliable and adapt to changing business requirements.'],
-      },
-      {
-        question: 'Do you only work with businesses in Malta?',
-        answer: ['No. Kavalir Labs is based in Malta, but we work with businesses worldwide. Our solutions can be developed, deployed and supported remotely.'],
+        question: 'Do you provide AI customer support solutions outside Malta?',
+        answer: ['Yes. Kavalir Labs is based in Malta and provides AI customer support and receptionist solutions to businesses worldwide.'],
       },
     ],
   },
   final: {
-    label: "Let's Build Something Better",
-    heading: 'Your customers deserve better. Your team deserves more time.',
-    description: "Whether you're looking to automate routine customer enquiries or transform your entire customer support operation, we'll help you identify what's possible and build the right solution for your business.",
-    trust: ['No obligation', 'Tailored solutions', 'Businesses of all sizes'],
-    closing: 'Based in Malta. Serving businesses worldwide.',
+    heading: 'Better Customer Support Starts Here.',
+    description: 'Discover how AI can improve your customer experience, reduce manual work and capture more business opportunities.',
+    trust: ['No obligation. Solutions tailored to your business.'],
+    closing: '',
   },
 } satisfies ServicePageData;

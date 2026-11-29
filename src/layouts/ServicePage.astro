@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { seo, hero, benefits, capabilities, integrations, demos, industries, faq, final } = service;
+const { seo, hero, benefits, capabilities, process, security, demos, faq, final } = service;
 const lastDemo = demos?.items.at(-1);
 const canonical = new URL(service.path, Astro.site);
 const breadcrumbs = [
@@ -46,19 +46,14 @@ const structuredData = {
       provider: { '@id': new URL(ORGANIZATION_ID, Astro.site).href },
       areaServed: [{ '@type': 'Country', name: 'Malta' }, 'Worldwide'],
     },
-    ...(demos?.items.flatMap(({ title, description, video }) => (
-      video?.poster && video.uploadDate
-        ? [{
-            '@type': 'VideoObject',
-            name: title,
-            description,
-            contentUrl: new URL(video.src, canonical).href,
-            thumbnailUrl: new URL(video.poster, canonical).href,
-            uploadDate: video.uploadDate,
-            duration: video.duration,
-          }]
-        : []
-    )) ?? []),
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer.join(' ') },
+      })),
+    },
   ],
 };
 ---
@@ -97,8 +92,8 @@ const structuredData = {
       </div>
 
       <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-        <ServiceAction action="consultation" variant="primary" />
-        {demos && demos.items.length > 0 && <ServiceAction action="demo" />}
+        <ServiceAction action="consultation" label="Book a Free Consultation" variant="primary" />
+        {demos && demos.items.length > 0 && <ServiceAction action="demo" label="See It in Action" />}
       </div>
 
       <div class="mt-9 border-t border-slate-blue-400/30 pt-5">
@@ -132,13 +127,13 @@ const structuredData = {
               <div class:list={['lg:col-start-2', portrait ? 'lg:row-start-3' : 'lg:row-start-2']}>
                 <ServiceChecklist items={demo.features} />
                 {demo.disclaimer && <p class="mt-5 text-sm font-medium leading-relaxed text-slate-blue-300">{demo.disclaimer}</p>}
-                {portrait && demo === lastDemo && <ServiceCallout copy={demos.callout} dark stacked />}
+                {portrait && demo === lastDemo && !process && !security && <ServiceCallout copy={demos.callout} dark stacked />}
               </div>
             </article>
           );
         })}
       </div>
-      {!lastDemo?.video?.portrait && <ServiceCallout copy={demos.callout} dark />}
+      {!lastDemo?.video?.portrait && !process && !security && <ServiceCallout copy={demos.callout} dark />}
     </ServiceSection>
   )}
 
@@ -151,24 +146,29 @@ const structuredData = {
     <ServiceCallout copy={capabilities.callout} dark />
   </ServiceSection>
 
-  {integrations && (
-    <ServiceSection id="integrations" copy={integrations}>
-      <ul role="list" class="mt-9 grid gap-3 sm:mt-11 sm:grid-cols-2 lg:grid-cols-3">
-        {integrations.items.map(({ icon, title }) => (
-          <li class="flex items-center gap-4 rounded-xl border border-navy-900/10 bg-white/65 px-5 py-4 font-medium">
-            <Icon name={icon} class="h-6 w-6 shrink-0 text-teal-700" />
-            {title}
+  {process && (
+    <ServiceSection id="process" copy={process}>
+      <ol role="list" class="mt-9 grid gap-4 sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
+        {process.items.map((item) => (
+          <li class="rounded-2xl border border-navy-900/10 bg-white/65 p-6">
+            {item.icon && (
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700/10 text-teal-700">
+                <Icon name={item.icon} class="h-6 w-6" />
+              </span>
+            )}
+            <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-slate-blue-600">{item.description}</p>
           </li>
         ))}
-      </ul>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-slate-blue-600">{integrations.note}</p>
+      </ol>
     </ServiceSection>
   )}
 
-  {industries && (
-    <ServiceSection id="industries" copy={industries}>
-      <ServiceGrid items={industries.items} layout="columns" />
-      <ServiceCallout copy={industries.callout} />
+  {security && (
+    <ServiceSection id="security" copy={security} dark>
+      <div class="mt-9 rounded-2xl border border-slate-blue-400/25 bg-navy-800/60 p-6 sm:mt-11 sm:p-8">
+        <ServiceChecklist items={security.items} />
+      </div>
     </ServiceSection>
   )}
 
@@ -184,13 +184,12 @@ const structuredData = {
       </h2>
       <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-blue-300">{final.description}</p>
       <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-        <ServiceAction action="consultation" variant="primary" />
-        <ServiceAction action="contact" />
+        <ServiceAction action="consultation" label="Book a Free Consultation" variant="primary" />
       </div>
       <div class="mt-7 flex justify-center [&_ul]:justify-center">
         <ServiceChecklist items={final.trust} inline />
       </div>
-      <p class="mt-6 text-base text-slate-blue-300">{final.closing}</p>
+      {final.closing && <p class="mt-6 text-base text-slate-blue-300">{final.closing}</p>}
     </div>
   </section>
 </Layout>
