@@ -1,6 +1,6 @@
 ---
 // Site footer, shown on every page.
-import { serviceNavigation } from '../data/site';
+import { BLOG_URL, serviceNavigation } from '../data/site';
 
 const year = new Date().getFullYear();
 const email = 'info@kavalirlabs.com';
@@ -42,6 +42,9 @@ const linkClass =
 
     <nav aria-label="Footer" class="sm:col-start-1 sm:row-start-2 lg:col-start-3 lg:row-start-1">
       <ul role="list" class="flex flex-col gap-2 text-sm">
+        <li>
+          <a href={BLOG_URL} aria-current={Astro.url.pathname === BLOG_URL ? 'page' : undefined} class:list={[linkClass, 'aria-[current=page]:text-teal-300']}>Blog</a>
+        </li>
         <li><a href="/privacy/" class={linkClass}>Privacy Policy</a></li>
         <li><a href={`mailto:${email}`} class={linkClass}>{email}</a></li>
       </ul>

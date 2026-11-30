@@ -10,19 +10,20 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 interface Props {
   title: string;
   description: string;
+  socialImage?: { src: string; alt: string; width: number; height: number };
   /** Keep the page out of search results (used by the 404 page). */
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, socialImage } = Astro.props;
 const { pathname } = Astro.url;
 // Match the directory URLs in the sitemap, even when a host accepts slashless requests.
 const canonical = new URL(pathname.endsWith('/') ? pathname : `${pathname}/`, Astro.site);
 const isHome = pathname === '/';
 
 // Image shown when the link is shared (public/og-image.png, 1200 x 630).
-const shareImage = new URL('/og-image.png', Astro.site);
-const shareImageAlt = 'Kavalir Labs. Less manual work. More time for your business.';
+const shareImage = new URL(socialImage?.src ?? '/og-image.png', Astro.site);
+const shareImageAlt = socialImage?.alt ?? 'Kavalir Labs. Less manual work. More time for your business.';
 
 // Structured data about the business, on the home page only.
 const organization = {
@@ -61,8 +62,8 @@ const organization = {
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(socialImage?.width ?? 1200)} />
+    <meta property="og:image:height" content={String(socialImage?.height ?? 630)} />
     <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

@@ -1,13 +1,14 @@
 ---
 // Site header with the main menu. It stays at the top of the screen while scrolling.
 // Links start with "/" so they also work from the privacy policy and 404 pages.
-import { CONTACT_URL } from '../data/site';
+import { BLOG_URL, CONTACT_URL } from '../data/site';
 import ServiceMenu from './ServiceMenu.astro';
 
 const links = [
   { href: '/#how-it-works', label: 'How It Works' },
   { href: '/#why-kavalir-labs', label: 'Why Us' },
   { href: '/#faq', label: 'FAQ' },
+  { href: BLOG_URL, label: 'Blog' },
 ];
 
 const focusClass =
@@ -30,8 +31,9 @@ const focusClass =
             <li>
               <a
                 href={link.href}
+                aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
                 class:list={[
-                  'inline-block py-2 text-slate-blue-300 transition-colors hover:text-offwhite',
+                  'inline-block py-2 text-slate-blue-300 transition-colors hover:text-offwhite aria-[current=page]:text-teal-300',
                   focusClass,
                 ]}
               >
@@ -101,8 +103,9 @@ const focusClass =
                 <li>
                   <a
                     href={link.href}
+                    aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
                     class:list={[
-                      'block rounded-xl px-4 py-3 text-offwhite transition-colors hover:bg-navy-800 hover:text-teal-300',
+                      'block rounded-xl px-4 py-3 text-offwhite transition-colors hover:bg-navy-800 hover:text-teal-300 aria-[current=page]:text-teal-300',
                       focusClass,
                     ]}
                   >

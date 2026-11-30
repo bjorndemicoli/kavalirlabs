@@ -1,10 +1,13 @@
 ---
+import { getEntry } from 'astro:content';
+import { blogPath } from '../data/blog';
+import type { FAQItem } from '../data/services/types';
 import FaqAccordion from './FaqAccordion.astro';
 
 // Section 7: FAQ
 // Every word here (heading, intro, questions, answers) was supplied by the client.
 // Do not reword without asking. The copy uses UK spelling.
-const faqs = [
+const faqs: FAQItem[] = [
   {
     question: 'What business processes can you automate?',
     answer: [
@@ -76,6 +79,17 @@ const faqs = [
     ],
   },
 ];
+
+const grantsArticle = await getEntry('blog', 'ai-automation-grants-malta');
+if (grantsArticle && !grantsArticle.data.draft) {
+  faqs.push({
+    question: 'Are there government grants for AI automation in Malta?',
+    answer: [
+      'Eligible Maltese businesses may benefit from government grants and tax incentives supporting AI, automation and digital transformation. Funding depends on the applicable scheme and project requirements. Explore our guide to AI and automation grants in Malta to learn more.',
+    ],
+    answerLink: { text: 'guide to AI and automation grants in Malta', href: blogPath(grantsArticle.data.slug) },
+  });
+}
 
 // Structured data for search engines. It repeats the visible questions and answers exactly.
 const faqSchema = {

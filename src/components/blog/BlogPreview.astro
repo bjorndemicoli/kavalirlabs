@@ -1,0 +1,26 @@
+---
+import { blogPath, formatBlogDate, readingMinutes, type BlogEntry } from '../../data/blog';
+
+interface Props {
+  post: BlogEntry;
+}
+
+const { post } = Astro.props;
+const { title, category, excerpt, publishedAt, slug } = post.data;
+---
+
+<article class="flex h-full flex-col rounded-2xl border border-slate-blue-500/30 bg-navy-800/60 p-6 sm:p-8">
+  <p class="text-sm font-semibold text-teal-300">{category}</p>
+  <h2 class="mt-4 text-pretty font-display text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{title}</h2>
+  <p class="mt-4 text-base leading-relaxed text-slate-blue-300">{excerpt}</p>
+  <div class="mt-auto pt-6">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-blue-500/30 pt-5 text-sm text-slate-blue-300">
+      <time datetime={publishedAt}>{formatBlogDate(publishedAt)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(post.body)} min read</span>
+    </p>
+    <a href={blogPath(slug)} class="mt-3 inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-300 underline underline-offset-4 hover:text-offwhite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300">
+      Read article <span class="sr-only">— {title}</span>
+    </a>
+  </div>
+</article>

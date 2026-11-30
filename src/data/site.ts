@@ -24,6 +24,8 @@ export const serviceNavigation = {
 export type ServiceLink = (typeof serviceNavigation)[keyof typeof serviceNavigation];
 
 export const SERVICES_URL = '/#services';
+export const BLOG_URL = '/blog/';
 export const CONTACT_URL = '/#contact';
 export const CALENDLY_URL = 'https://calendly.com/kavalirlabs/meeting-30-minutes';
 export const ORGANIZATION_ID = '/#organization';
+export const SITE_NAME = 'Kavalir Labs';

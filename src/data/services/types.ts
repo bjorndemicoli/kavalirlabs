@@ -27,6 +27,7 @@ export interface ServiceCallout {
 export interface FAQItem {
   question: string;
   answer: readonly string[];
+  answerLink?: { text: string; href: string };
 }
 
 export interface DemoVideo {

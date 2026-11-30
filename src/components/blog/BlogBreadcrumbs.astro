@@ -1,0 +1,26 @@
+---
+import type { Breadcrumb } from '../../data/blog';
+
+interface Props {
+  items: readonly Breadcrumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb">
+  <ol role="list" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-6 text-slate-blue-300">
+    {items.map(({ name, href }, index) => (
+      <li class="flex min-w-0 items-baseline gap-3">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {index === items.length - 1 ? (
+          <span aria-current="page" class="text-offwhite">{name}</span>
+        ) : (
+          <a href={href} class="rounded-sm underline-offset-4 hover:text-teal-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400">
+            {name}
+          </a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

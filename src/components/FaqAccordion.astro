@@ -11,7 +11,7 @@ const { items, class: className, reveal = false } = Astro.props;
 ---
 
 <div data-reveal={reveal ? '' : undefined} class:list={['divide-y divide-navy-900/10 border-y border-navy-900/10', className]}>
-  {items.map(({ question, answer }) => (
+  {items.map(({ question, answer, answerLink }) => (
     <details class="group">
       <summary class="group/summary cursor-pointer list-none rounded-lg py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 [&::-webkit-details-marker]:hidden">
         <h3 class="flex items-center justify-between gap-6 font-display text-lg font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover/summary:text-teal-700 sm:text-xl">
@@ -27,7 +27,16 @@ const { items, class: className, reveal = false } = Astro.props;
         </h3>
       </summary>
       <div class="space-y-4 pb-8 pr-12 text-base leading-relaxed text-slate-blue-600 group-open:animate-fade-in sm:pr-16">
-        {answer.map((paragraph) => <p>{paragraph}</p>)}
+        {answer.map((paragraph) => {
+          const start = answerLink ? paragraph.indexOf(answerLink.text) : -1;
+          if (!answerLink || start < 0) return <p>{paragraph}</p>;
+          return (
+            <p>{paragraph.slice(0, start)}<a
+              href={answerLink.href}
+              class="rounded-sm font-semibold text-teal-700 underline underline-offset-4 hover:text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+            >{answerLink.text}</a>{paragraph.slice(start + answerLink.text.length)}</p>
+          );
+        })}
       </div>
     </details>
   ))}
