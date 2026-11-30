@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { testimonials } from '../data/testimonials';
+---
+
+<section
+  id="testimonials"
+  aria-labelledby="testimonials-heading"
+  class="border-y border-slate-blue-500/20 bg-navy-900 text-offwhite"
+>
+  <div class="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <div data-reveal>
+      <p class="text-sm font-semibold tracking-[0.2em] text-teal-400">
+        TRUSTED ENGINEERING EXPERTISE
+      </p>
+      <h2
+        id="testimonials-heading"
+        class="mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        Built on Experience. Backed by Trust.
+      </h2>
+      <p class="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-slate-blue-300">
+        We combine years of engineering and automation experience to build reliable, secure and cost-effective AI solutions that deliver real business value.
+      </p>
+    </div>
+
+    <p data-reveal class="mt-10 text-sm font-medium text-slate-blue-300 sm:mt-12">
+      Previous Client Feedback
+    </p>
+    <div class="mt-4 grid auto-rows-fr gap-5 md:auto-rows-auto md:grid-cols-2 md:gap-x-8 md:gap-y-0">
+      {testimonials.map(({ quote, name, role, company }) => (
+        <figure
+          data-reveal
+          class="flex flex-col rounded-2xl border border-slate-blue-500/25 bg-navy-800/60 p-6 sm:p-8 md:row-span-2 md:grid md:grid-rows-subgrid"
+        >
+          <div class="pb-6">
+            <Icon name="quote" class="size-7 text-teal-400" />
+            <blockquote class="mt-4 text-base leading-relaxed sm:text-lg">
+              <p>{quote}</p>
+            </blockquote>
+          </div>
+          <figcaption class="mt-auto border-t border-slate-blue-500/25 pt-5 md:mt-0">
+            <p class="font-display text-lg font-semibold leading-snug">{name}</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-blue-300">{role}, {company}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
