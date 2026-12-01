@@ -3,6 +3,7 @@ import type { ServicePageData } from './types';
 
 export const businessProcessAutomation = {
   ...serviceNavigation.businessProcessAutomation,
+  serviceType: 'Business process automation and system integration',
   seo: {
     title: 'Business Process Automation & Integration | Kavalir Labs',
     description:
@@ -35,6 +36,8 @@ export const businessProcessAutomation = {
         video: {
           src: '/videos/customer-lifecycle-automation-demo.mp4',
           poster: '/videos/customer-lifecycle-automation-demo-poster.webp',
+          uploadDate: '2026-11-29',
+          duration: 'PT34.084S',
           portrait: true,
         },
       },

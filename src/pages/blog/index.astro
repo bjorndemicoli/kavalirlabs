@@ -1,41 +1,42 @@
 ---
 import BlogBreadcrumbs from '../../components/blog/BlogBreadcrumbs.astro';
 import BlogPreview from '../../components/blog/BlogPreview.astro';
-import { blogBreadcrumbs, blogBreadcrumbSchema, blogOrganization, blogPath, publishedPosts } from '../../data/blog';
+import StructuredData from '../../components/StructuredData.astro';
+import { blogBreadcrumbs, blogPath, publishedPosts } from '../../data/blog';
 import { BLOG_URL } from '../../data/site';
+import { breadcrumbSchema, organizationReference, websiteReference } from '../../data/structured-data';
 import Layout from '../../layouts/Layout.astro';
 
 const site = Astro.site!;
+const canonical = new URL(BLOG_URL, site);
 const posts = await publishedPosts();
 const heading = 'AI & Automation Insights';
 const description = 'Explore practical insights on AI automation, business process optimisation, intelligent agents, digital transformation and funding opportunities.';
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'CollectionPage',
-      '@id': new URL(BLOG_URL, site).href,
-      url: new URL(BLOG_URL, site).href,
-      name: heading,
-      description,
-      publisher: blogOrganization(site),
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: posts.map(({ data }, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          url: new URL(blogPath(data.slug), site).href,
-          name: data.title,
-        })),
-      },
+const entities = [
+  {
+    '@type': 'CollectionPage',
+    '@id': canonical.href,
+    url: canonical.href,
+    name: heading,
+    description,
+    publisher: organizationReference(site),
+    isPartOf: websiteReference(site),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map(({ data }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: new URL(blogPath(data.slug), site).href,
+        name: data.title,
+      })),
     },
-    blogBreadcrumbSchema(blogBreadcrumbs, site),
-  ],
-};
+  },
+  breadcrumbSchema(blogBreadcrumbs, canonical, site),
+];
 ---
 
 <Layout title="AI & Automation Blog | Kavalir Labs" description={description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <StructuredData slot="head" entities={entities} />
 
   <section aria-labelledby="blog-heading" class="bg-navy-900 text-offwhite">
     <div class="mx-auto max-w-6xl px-6 pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-32">

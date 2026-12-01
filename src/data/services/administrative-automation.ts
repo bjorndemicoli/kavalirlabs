@@ -3,6 +3,7 @@ import type { ServicePageData } from './types';
 
 export const administrativeAutomation = {
   ...serviceNavigation.administrativeAutomation,
+  serviceType: 'Administrative and document automation',
   seo: {
     title: 'AI Document Processing & Administrative Automation | Kavalir Labs',
     description:
@@ -33,6 +34,9 @@ export const administrativeAutomation = {
         video: {
           src: '/videos/administrative-automation-demo.mp4',
           poster: '/videos/administrative-automation-demo-poster.webp',
+          uploadDate: '2026-11-29',
+          duration: 'PT41.073S',
+          schemaNote: 'Illustrative demonstration using a fictional invoice.',
           portrait: true,
         },
       },

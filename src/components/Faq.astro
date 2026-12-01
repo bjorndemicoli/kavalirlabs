@@ -2,7 +2,9 @@
 import { getEntry } from 'astro:content';
 import { blogPath } from '../data/blog';
 import type { FAQItem } from '../data/services/types';
+import { faqSchema } from '../data/structured-data';
 import FaqAccordion from './FaqAccordion.astro';
+import StructuredData from './StructuredData.astro';
 
 // Section 7: FAQ
 // Every word here (heading, intro, questions, answers) was supplied by the client.
@@ -91,16 +93,7 @@ if (grantsArticle && !grantsArticle.data.draft) {
   });
 }
 
-// Structured data for search engines. It repeats the visible questions and answers exactly.
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: { '@type': 'Answer', text: faq.answer.join(' ') },
-  })),
-};
+const entities = [faqSchema(faqs, new URL('/', Astro.site))];
 ---
 
 <section id="faq" aria-labelledby="faq-heading" class="bg-offwhite text-navy-900">
@@ -120,5 +113,5 @@ const faqSchema = {
     <FaqAccordion items={faqs} class="mt-14" reveal />
   </div>
 
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <StructuredData entities={entities} />
 </section>

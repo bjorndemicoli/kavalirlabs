@@ -34,8 +34,10 @@ export interface DemoVideo {
   src: string;
   poster?: string;
   portrait?: boolean;
+  // ISO 8601 date of first public release, verified independently of export and commit dates.
   uploadDate?: string;
   duration?: string;
+  schemaNote?: string;
   captions?: {
     src: string;
     language: string;
@@ -54,6 +56,7 @@ export interface ServiceDemo {
 
 export interface ServicePageData {
   name: string;
+  serviceType: string;
   path: `/services/${string}/`;
   seo: { title: string; description: string };
   hero: {

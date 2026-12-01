@@ -4,8 +4,13 @@ seoTitle: 'AI & Automation Grants in Malta | Kavalir Labs'
 description: 'Discover government grants and tax incentives for AI automation in Malta and how eligible businesses could reduce their digital transformation costs.'
 slug: ai-automation-grants-malta
 excerpt: 'Explore Malta’s grants and tax incentives for AI and automation, what projects could qualify, and what to check before you invest.'
-publishedAt: '2026-11-30'
+publishedAt: '2026-11-30T12:49:07Z'
 category: Funding & Incentives
+socialCard:
+  title: AI & Automation Grants in Malta
+  subtitle: Funding Your Business Transformation
+  label: Government Funding & Incentives
+  alt: 'Kavalir Labs guide to AI and automation grants in Malta, covering government funding and incentives for business transformation.'
 tags: [AI Automation, Malta, Government Grants, Digitalisation, Business Funding]
 author: Kavalir Labs
 draft: false

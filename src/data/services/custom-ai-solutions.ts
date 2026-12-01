@@ -3,6 +3,7 @@ import type { ServicePageData } from './types';
 
 export const customAiSolutions = {
   ...serviceNavigation.customAiSolutions,
+  serviceType: 'Custom AI development and consulting',
   seo: {
     title: 'Custom AI Solutions & AI Consulting | Kavalir Labs',
     description:

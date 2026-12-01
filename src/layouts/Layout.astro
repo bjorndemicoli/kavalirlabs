@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ORGANIZATION_ID } from '../data/site';
+import StructuredData from '../components/StructuredData.astro';
+import { homepageSchema } from '../data/structured-data';
 // The two font files every page uses, preloaded so text renders in its final font sooner.
 import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -11,11 +12,12 @@ interface Props {
   title: string;
   description: string;
   socialImage?: { src: string; alt: string; width: number; height: number };
+  articleDates?: { publishedAt: string; updatedAt?: string };
   /** Keep the page out of search results (used by the 404 page). */
   noindex?: boolean;
 }
 
-const { title, description, noindex = false, socialImage } = Astro.props;
+const { title, description, noindex = false, socialImage, articleDates } = Astro.props;
 const { pathname } = Astro.url;
 // Match the directory URLs in the sitemap, even when a host accepts slashless requests.
 const canonical = new URL(pathname.endsWith('/') ? pathname : `${pathname}/`, Astro.site);
@@ -25,18 +27,6 @@ const isHome = pathname === '/';
 const shareImage = new URL(socialImage?.src ?? '/og-image.png', Astro.site);
 const shareImageAlt = socialImage?.alt ?? 'Kavalir Labs. Less manual work. More time for your business.';
 
-// Structured data about the business, on the home page only.
-const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': new URL(ORGANIZATION_ID, Astro.site).href,
-  name: 'Kavalir Labs',
-  url: 'https://kavalirlabs.com/',
-  email: 'info@kavalirlabs.com',
-  address: { '@type': 'PostalAddress', addressCountry: 'MT' },
-  description:
-    'Kavalir Labs helps businesses streamline operations through intelligent automation, custom AI solutions and seamless system integrations. Based in Malta, working internationally.',
-};
 ---
 
 <!doctype html>
@@ -56,7 +46,7 @@ const organization = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0b1626" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articleDates ? 'article' : 'website'} />
     <meta property="og:site_name" content="Kavalir Labs" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -65,13 +55,15 @@ const organization = {
     <meta property="og:image:width" content={String(socialImage?.width ?? 1200)} />
     <meta property="og:image:height" content={String(socialImage?.height ?? 630)} />
     <meta property="og:image:alt" content={shareImageAlt} />
+    {articleDates && <meta property="article:published_time" content={articleDates.publishedAt} />}
+    {articleDates?.updatedAt && <meta property="article:modified_time" content={articleDates.updatedAt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content={shareImageAlt} />
 
-    {isHome && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+    {isHome && <StructuredData entities={homepageSchema(Astro.site!)} />}
     <slot name="head" />
 
     <script is:inline>

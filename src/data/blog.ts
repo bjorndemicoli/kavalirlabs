@@ -1,8 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { BLOG_URL, ORGANIZATION_ID, SITE_NAME } from './site';
+import { BLOG_URL } from './site';
+import type { Breadcrumb } from './structured-data';
 
 export type BlogEntry = CollectionEntry<'blog'>;
-export type Breadcrumb = { name: string; href: string };
+export const socialCardSize = { width: 1200, height: 630 } as const;
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -10,13 +11,22 @@ export function blogPath(slug: string) {
   return `${BLOG_URL}${slug}/`;
 }
 
+export function blogSocialImage({ slug, socialCard, coverImage, coverAlt, title }: BlogEntry['data']) {
+  if (socialCard) {
+    return { src: `${blogPath(slug)}social.png`, alt: socialCard.alt, ...socialCardSize };
+  }
+  if (coverImage) {
+    return { src: coverImage.src, alt: coverAlt ?? title, width: coverImage.width, height: coverImage.height };
+  }
+}
+
 export async function publishedPosts() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || a.id.localeCompare(b.id));
+  return posts.sort((a, b) => Date.parse(b.data.publishedAt) - Date.parse(a.data.publishedAt) || a.id.localeCompare(b.id));
 }
 
 export function formatBlogDate(date: string) {
-  return dateFormat.format(new Date(date));
+  return dateFormat.format(new Date(date.slice(0, 10)));
 }
 
 export function readingMinutes(body = '') {
@@ -29,24 +39,3 @@ export const blogBreadcrumbs: readonly Breadcrumb[] = [
   { name: 'Home', href: '/' },
   { name: 'Blog', href: BLOG_URL },
 ];
-
-export function blogBreadcrumbSchema(items: readonly Breadcrumb[], site: URL) {
-  return {
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map(({ name, href }, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name,
-      item: new URL(href, site).href,
-    })),
-  };
-}
-
-export function blogOrganization(site: URL) {
-  return {
-    '@type': 'Organization',
-    '@id': new URL(ORGANIZATION_ID, site).href,
-    name: SITE_NAME,
-    url: site.href,
-  };
-}

@@ -2,7 +2,9 @@
 import { Image } from 'astro:assets';
 import BlogBreadcrumbs from '../components/blog/BlogBreadcrumbs.astro';
 import ServiceAction from '../components/services/ServiceAction.astro';
-import { blogBreadcrumbs, blogBreadcrumbSchema, blogOrganization, blogPath, formatBlogDate, readingMinutes, type BlogEntry } from '../data/blog';
+import StructuredData from '../components/StructuredData.astro';
+import { blogBreadcrumbs, blogPath, blogSocialImage, formatBlogDate, readingMinutes, type BlogEntry } from '../data/blog';
+import { breadcrumbSchema, organizationIdentity, organizationReference, websiteReference } from '../data/structured-data';
 import Layout from './Layout.astro';
 
 interface Props {
@@ -14,42 +16,35 @@ const { post, headings } = Astro.props;
 const { data } = post;
 const site = Astro.site!;
 const path = blogPath(data.slug);
-const canonical = new URL(path, site).href;
+const canonical = new URL(path, site);
 const crumbs = [...blogBreadcrumbs, { name: data.title, href: path }];
 const contents = headings.filter(({ depth }) => depth === 2);
-const organization = blogOrganization(site);
-const socialImage = data.coverImage && {
-  src: data.coverImage.src,
-  alt: data.coverAlt ?? data.title,
-  width: data.coverImage.width,
-  height: data.coverImage.height,
-};
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'BlogPosting',
-      '@id': `${canonical}#article`,
-      url: canonical,
-      mainEntityOfPage: canonical,
-      headline: data.title,
-      description: data.description,
-      articleSection: data.category,
-      keywords: data.tags,
-      author: organization,
-      publisher: organization,
-      image: socialImage && new URL(socialImage.src, site).href,
-      datePublished: data.publishedAt,
-      dateModified: data.updatedAt,
-      inLanguage: 'en',
-    },
-    blogBreadcrumbSchema(crumbs, site),
-  ],
-};
+const articleDates = { publishedAt: data.publishedAt, updatedAt: data.updatedAt };
+const socialImage = blogSocialImage(data);
+const entities = [
+  {
+    '@type': 'BlogPosting',
+    '@id': new URL('#article', canonical).href,
+    url: canonical.href,
+    mainEntityOfPage: canonical.href,
+    isPartOf: websiteReference(site),
+    headline: data.title,
+    description: data.description,
+    articleSection: data.category,
+    keywords: data.tags,
+    author: organizationIdentity(site),
+    publisher: organizationReference(site),
+    image: socialImage && new URL(socialImage.src, site).href,
+    datePublished: articleDates.publishedAt,
+    dateModified: articleDates.updatedAt,
+    inLanguage: 'en',
+  },
+  breadcrumbSchema(crumbs, canonical, site),
+];
 ---
 
-<Layout title={data.seoTitle} description={data.description} socialImage={socialImage}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+<Layout title={data.seoTitle} description={data.description} socialImage={socialImage} articleDates={articleDates}>
+  <StructuredData slot="head" entities={entities} />
 
   <article aria-labelledby="article-heading" class="bg-offwhite text-navy-900">
     <header class="bg-navy-900 text-offwhite">

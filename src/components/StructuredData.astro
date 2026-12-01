@@ -1,0 +1,14 @@
+---
+import type { SchemaEntity } from '../data/structured-data';
+
+interface Props {
+  entities: readonly SchemaEntity[];
+}
+
+const { entities } = Astro.props;
+const graph = { '@context': 'https://schema.org', '@graph': entities };
+// Escape '<' so content strings cannot terminate the inline script element.
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

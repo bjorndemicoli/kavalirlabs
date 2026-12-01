@@ -2,13 +2,15 @@
 import Layout from './Layout.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Icon from '../components/Icon.astro';
+import StructuredData from '../components/StructuredData.astro';
 import DemoVideo from '../components/services/DemoVideo.astro';
 import ServiceAction from '../components/services/ServiceAction.astro';
 import ServiceCallout from '../components/services/ServiceCallout.astro';
 import ServiceChecklist from '../components/services/ServiceChecklist.astro';
 import ServiceGrid from '../components/services/ServiceGrid.astro';
 import ServiceSection from '../components/services/ServiceSection.astro';
-import { ORGANIZATION_ID, SERVICES_URL } from '../data/site';
+import { SERVICES_URL } from '../data/site';
+import { breadcrumbSchema, faqSchema, organizationReference, videoSchema } from '../data/structured-data';
 import type { ServicePageData } from '../data/services/types';
 
 interface Props {
@@ -18,48 +20,34 @@ interface Props {
 const { service } = Astro.props;
 const { seo, hero, benefits, capabilities, useCases, process, security, demos, faq, final } = service;
 const lastDemo = demos?.items.at(-1);
-const canonical = new URL(service.path, Astro.site);
+const site = Astro.site!;
+const canonical = new URL(service.path, site);
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: SERVICES_URL },
   { name: service.name, href: service.path, current: true },
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map(({ name, href }, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name,
-        item: new URL(href, Astro.site).href,
-      })),
-    },
-    {
-      '@type': 'Service',
-      '@id': new URL('#service', canonical).href,
-      name: service.name,
-      url: canonical.href,
-      description: seo.description,
-      provider: { '@id': new URL(ORGANIZATION_ID, Astro.site).href },
-      areaServed: [{ '@type': 'Country', name: 'Malta' }, 'Worldwide'],
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faq.items.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer.join(' ') },
-      })),
-    },
-  ],
-};
+const videos = demos?.items.map((demo) => videoSchema(demo, site)).filter((entity) => entity !== undefined) ?? [];
+const entities = [
+  breadcrumbSchema(breadcrumbs, canonical, site),
+  {
+    '@type': 'Service',
+    '@id': new URL('#service', canonical).href,
+    name: service.name,
+    url: canonical.href,
+    description: hero.description.join(' '),
+    serviceType: service.serviceType,
+    provider: organizationReference(site),
+    areaServed: [{ '@type': 'Country', name: 'Malta' }, 'Worldwide'],
+  },
+  faqSchema(faq.items, canonical),
+  ...videos,
+];
 ---
 
 <Layout title={seo.title} description={seo.description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <StructuredData slot="head" entities={entities} />
 
   <section aria-labelledby="service-heading" class="border-b border-slate-blue-400/20 bg-navy-900 text-offwhite">
     <div class="mx-auto max-w-6xl px-6 pb-14 pt-24 sm:pb-18 sm:pt-28 lg:pb-20 lg:pt-32">

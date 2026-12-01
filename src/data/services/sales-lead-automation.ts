@@ -3,6 +3,7 @@ import type { ServicePageData } from './types';
 
 export const salesLeadAutomation = {
   ...serviceNavigation.salesLeadAutomation,
+  serviceType: 'Sales and lead automation',
   seo: {
     title: 'AI Sales & Lead Automation Services | Kavalir Labs',
     description:
@@ -33,6 +34,8 @@ export const salesLeadAutomation = {
         video: {
           src: '/videos/sales-lead-automation-demo.mp4',
           poster: '/videos/sales-lead-automation-demo-poster.webp',
+          uploadDate: '2026-11-29',
+          duration: 'PT36.08S',
           portrait: true,
         },
       },

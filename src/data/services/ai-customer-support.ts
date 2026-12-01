@@ -3,6 +3,7 @@ import type { ServicePageData } from './types';
 
 export const aiCustomerSupport = {
   ...serviceNavigation.aiCustomerSupport,
+  serviceType: 'AI customer support and receptionist automation',
   seo: {
     title: 'AI Customer Support & Receptionists | Kavalir Labs',
     description:
@@ -134,6 +135,8 @@ export const aiCustomerSupport = {
         video: {
           src: '/videos/ai-receptionist-demo.mp4',
           poster: '/videos/ai-receptionist-demo-poster.webp',
+          uploadDate: '2026-11-27',
+          duration: 'PT1M1.275S',
           portrait: true,
         },
       },

@@ -19,6 +19,11 @@
     "@formspree/ajax": "^1.1.5",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.12",
+    "fontkit": "^2.0.4",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/fontkit": "^2.0.9"
   }
 }

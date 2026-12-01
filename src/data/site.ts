@@ -28,4 +28,5 @@ export const BLOG_URL = '/blog/';
 export const CONTACT_URL = '/#contact';
 export const CALENDLY_URL = 'https://calendly.com/kavalirlabs/meeting-30-minutes';
 export const ORGANIZATION_ID = '/#organization';
+export const WEBSITE_ID = '/#website';
 export const SITE_NAME = 'Kavalir Labs';
