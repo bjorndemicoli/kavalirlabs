@@ -31,6 +31,12 @@ export const salesLeadAutomation = {
           'Marks the deal as won after the customer accepts and stops scheduled follow-ups.',
         ],
         disclaimer: 'Illustrative demonstration using fictional customer information.',
+        transcript: [
+          'A fictional business, Horizon Digital, submits a website enquiry with a budget of €3,000–€5,000 and a 30-day timeline. The workflow checks the service, budget and timing, records a high-priority lead in the CRM and alerts the sales team.',
+          'The workflow prepares a €4,000 quotation for website design, development, testing and launch. The approved pricing check allows the quote to be sent automatically and the CRM moves the lead to Quotation Sent.',
+          'Three days later, the customer has not replied. The workflow checks their communication preferences, sends a follow-up email and records it in the CRM.',
+          'When the customer accepts the quote, the CRM marks the deal as won, alerts the sales team and stops scheduled follow-ups.',
+        ],
         video: {
           src: '/videos/sales-lead-automation-demo.mp4',
           poster: '/videos/sales-lead-automation-demo-poster.webp',

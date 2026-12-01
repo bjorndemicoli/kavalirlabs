@@ -31,6 +31,12 @@ export const administrativeAutomation = {
           'Identification of discrepancies',
           'Human review when required',
         ],
+        transcript: [
+          'An example invoice from Acme Office Supplies arrives as a PDF. The workflow extracts the invoice number, supplier, purchase order and €472 total.',
+          'It confirms the supplier is approved, finds no duplicate invoice, and checks the amounts, VAT, purchase order and bank details. After every check passes, it creates the accounting entry.',
+          'A second invoice passes the supplier, duplicate and amount checks, but its bank details differ from the approved record. The workflow stops, flags the invoice for review and notifies the finance team.',
+          'The video closes with the three steps: extract, validate and route.',
+        ],
         video: {
           src: '/videos/administrative-automation-demo.mp4',
           poster: '/videos/administrative-automation-demo-poster.webp',

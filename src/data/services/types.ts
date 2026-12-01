@@ -51,6 +51,7 @@ export interface ServiceDemo {
   features: readonly string[];
   supportingText?: string;
   disclaimer?: string;
+  transcript?: readonly string[];
   video?: DemoVideo;
 }
 

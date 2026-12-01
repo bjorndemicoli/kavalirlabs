@@ -65,7 +65,8 @@ html {
  * Site header. Dark and slightly see-through by default, so it reads over light and
  * dark sections. The inline script in Layout.astro adds .header-at-top to <html> while
  * the page is scrolled to the very top; the bar is then fully see-through, unless the
- * small-screen menu is open. Without JavaScript it simply stays dark.
+ * small-screen menu is open. Articles keep an opaque bar over their light reading area.
+ * Without JavaScript the bar stays dark.
  */
 .site-header {
   background-color: color-mix(in srgb, var(--color-navy-950) 92%, transparent);
@@ -77,7 +78,13 @@ html {
     border-color 0.3s ease;
 }
 
-.header-at-top .site-header:not(:has(details[open])) {
+.site-header[data-solid] {
+  background-color: var(--color-navy-950);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header-at-top .site-header:not([data-solid], :has(details[open])) {
   background-color: transparent;
   border-bottom-color: transparent;
   -webkit-backdrop-filter: none;

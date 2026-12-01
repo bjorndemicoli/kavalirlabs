@@ -33,6 +33,12 @@ export const businessProcessAutomation = {
         ],
         supportingText: 'Customer lifecycle automation is one example. The same approach can be adapted to a wide range of business processes and system integrations.',
         disclaimer: 'Illustrative demonstration using fictional customer information.',
+        transcript: [
+          'A customer signs up for a premium membership at the fictional Larkwell Club and gives marketing consent. The workflow creates an active CRM record and sends a welcome email.',
+          'The workflow checks eligibility, credits a €10 welcome bonus and adds the customer to the newsletter after confirming their marketing consent.',
+          'After 30 days without activity, the workflow detects that the customer is inactive, checks their communication preferences and sends a re-engagement email.',
+          'As the membership renewal approaches, the workflow sends a reminder. On the renewal date it processes the €29.99 recurring payment, renews the membership and sends a receipt.',
+        ],
         video: {
           src: '/videos/customer-lifecycle-automation-demo.mp4',
           poster: '/videos/customer-lifecycle-automation-demo-poster.webp',

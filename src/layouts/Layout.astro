@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { homepageSchema } from '../data/structured-data';
 // The two font files every page uses, preloaded so text renders in its final font sooner.
@@ -34,6 +35,7 @@ const shareImageAlt = socialImage?.alt ?? 'Kavalir Labs. Less manual work. More 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -122,9 +124,10 @@ const shareImageAlt = socialImage?.alt ?? 'Kavalir Labs. Less manual work. More 
     >
       Skip to content
     </a>
+    <CookieConsent />
     {/* The header sits on top of the first block of each page, which must be dark. */}
-    <Header />
-    <main id="main">
+    <Header solid={Boolean(articleDates)} />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

@@ -46,7 +46,10 @@ const linkClass =
           <a href={BLOG_URL} aria-current={Astro.url.pathname === BLOG_URL ? 'page' : undefined} class:list={[linkClass, 'aria-[current=page]:text-teal-300']}>Blog</a>
         </li>
         <li><a href="/privacy/" class={linkClass}>Privacy Policy</a></li>
-        <li><a href={`mailto:${email}`} class={linkClass}>{email}</a></li>
+        <li>
+          <button type="button" data-cookie-settings aria-controls="cookie-consent" aria-expanded="false" class:list={[linkClass, 'invisible cursor-pointer']}>Cookie Settings</button>
+        </li>
+        <li><a href={`mailto:${email}`} data-analytics-email class={linkClass}>{email}</a></li>
       </ul>
     </nav>
   </div>

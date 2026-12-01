@@ -132,6 +132,12 @@ export const aiCustomerSupport = {
           'Escalates enquiries when human assistance is required.',
         ],
         disclaimer: 'Demonstration using a fictional business. The AI interactions are real.',
+        transcript: [
+          'At 9:47 pm, a customer opens the website chat for the example clinic, Gardjola Dental, and asks about prices. The AI checks the clinic’s information and replies that a check-up costs €30 and a cleaning costs €55.',
+          'The customer asks for a Thursday morning cleaning and shares their name and email. The AI forwards the request and explains that the clinic will contact them to confirm. A new booking request, including the requested time and contact details, appears in the team’s inbox.',
+          'The customer asks about payment plans for braces. The AI cannot find an answer in the website information, so it forwards the question and asks the team to reply by email.',
+          'The video closes with an invitation to discuss setting up an AI receptionist on your website.',
+        ],
         video: {
           src: '/videos/ai-receptionist-demo.mp4',
           poster: '/videos/ai-receptionist-demo-poster.webp',

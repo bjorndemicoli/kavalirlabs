@@ -119,6 +119,16 @@ const entities = [
                 <ServiceChecklist items={demo.features} />
                 {demo.supportingText && <p class="mt-5 text-base leading-relaxed text-slate-blue-300">{demo.supportingText}</p>}
                 {demo.disclaimer && <p class="mt-5 text-sm font-medium leading-relaxed text-slate-blue-300">{demo.disclaimer}</p>}
+                {demo.transcript && (
+                  <details class="mt-4">
+                    <summary class="min-h-11 cursor-pointer rounded-sm py-2 font-semibold leading-7 text-teal-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300">
+                      Read the video transcript
+                    </summary>
+                    <ol class="mt-1 list-decimal space-y-3 pl-5 text-base leading-relaxed text-slate-blue-300">
+                      {demo.transcript.map((step) => <li>{step}</li>)}
+                    </ol>
+                  </details>
+                )}
                 {demos.callout && portrait && demo === lastDemo && !process && !security && (
                   <ServiceCallout copy={demos.callout} dark stacked />
                 )}
