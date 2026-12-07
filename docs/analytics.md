@@ -7,7 +7,15 @@ The site uses Basic Consent Mode v2 with GTM container `GTM-MGLMDN9G` and GA4 we
 - On the canonical site, a visitor’s saved or new analytics opt-in queues the four denied defaults, the update granting only `analytics_storage`, and the GTM startup and `kavalir_analytics_ready` events in that order. The site then requests GTM once for the document. Before opt-in, the website has no analytics data layer, tracking listeners, Google requests or event backlog.
 - Cookie Settings reopens the two equal choices. Withdrawal disables the GA4 destination immediately, removes tracking listeners and clears accessible first-party GA cookies. Where the browser saved the new choice, a reload removes the already loaded runtime. Open tabs respond to the saved preference change. Without local storage, the choice applies to the current document.
 - Development, preview hosts, WebDriver sessions and pages without a canonical URL are excluded. The website stores one first-party preference in local storage. All advertising consent remains denied.
-- `page_location` uses the site’s canonical URL and explicitly approved campaign values. The code accepts common source and medium tokens. Add site-controlled values to `campaignValues` in [analytics.ts](../src/lib/analytics.ts) for future campaign IDs or names. Keep values public and shared across visitors. All other query values, click IDs and fragments are discarded. `page_referrer` is a recognised origin or an empty string. The Google loader also suppresses the HTTP referrer.
+- `page_location` uses the site’s canonical URL and explicitly approved campaign values. All other query values, click IDs and fragments are discarded. `page_referrer` is a recognised origin or an empty string. The Google loader also suppresses the HTTP referrer.
+
+## Campaign links
+
+Use `facebook`, `linkedin`, `whatsapp`, `email` or `google` for `utm_source` and `organic_social`, `paid_social`, `messaging`, `email`, `referral` or `cpc` for `utm_medium`. The site also accepts the existing source and medium values in the allowlist.
+
+1. Choose a public, lowercase campaign name and, where needed, a content identifier for each creative or link placement. Use the same values across visitors. Exclude names of people, email addresses, contact details and per-recipient identifiers.
+2. Add each exact value to its corresponding `utm_campaign` or `utm_content` array in `campaignValues`. If the link uses `utm_id`, register the public campaign ID in the `utm_id` array. [analytics.ts](../src/lib/analytics.ts)
+3. Deploy the allowlist update before distributing tagged links. In a fresh browser session, accept analytics and check that the GA4 `page_view` request’s `dl` (`page_location`) contains the approved `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` values from the link. Try an unlisted campaign or content value and confirm it is dropped. GA4 reads the approved values from `page_location` for manual attribution. [Campaigns and traffic sources](https://support.google.com/analytics/answer/11242841)
 
 ## 1. Prepare the web stream in GA4
 

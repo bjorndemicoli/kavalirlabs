@@ -18,8 +18,8 @@ const serviceSlugs = new Map<string, string>(Object.values(serviceNavigation).ma
 // Keep only known campaign values. A standard parameter name alone does not make
 // its contents safe. Add Kavalir Labs campaign codes here when campaigns launch.
 const campaignValues: Record<string, readonly string[]> = {
-  utm_source: ['google', 'bing', 'linkedin', 'facebook', 'instagram', 'newsletter', 'kavalirlabs'],
-  utm_medium: ['organic', 'social', 'email', 'referral', 'cpc', 'paid_social', 'display'],
+  utm_source: ['google', 'bing', 'linkedin', 'facebook', 'instagram', 'newsletter', 'kavalirlabs', 'whatsapp', 'email'],
+  utm_medium: ['organic', 'social', 'email', 'referral', 'cpc', 'paid_social', 'display', 'organic_social', 'messaging'],
   utm_campaign: [],
   utm_id: [],
   utm_content: [],
