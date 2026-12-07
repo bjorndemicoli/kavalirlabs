@@ -1,6 +1,3 @@
-import { CALENDLY_URL, serviceNavigation } from '../data/site';
-import { trackVideoPlayback } from './video-analytics';
-
 const containerId = 'GTM-MGLMDN9G';
 const productionOrigin = 'https://kavalirlabs.com';
 const disableKey = 'ga-disable-G-0XNRQQCLPZ';
@@ -11,20 +8,12 @@ const deniedConsent = {
   ad_personalization: 'denied',
 } as const;
 
-const serviceSlugs = new Map<string, string>(Object.values(serviceNavigation).map(({ path }) => [
-  path, path.split('/')[2],
-]));
-
-// Keep only known campaign values. A standard parameter name alone does not make
-// its contents safe. Add Kavalir Labs campaign codes here when campaigns launch.
-const campaignValues: Record<string, readonly string[]> = {
-  utm_source: ['google', 'bing', 'linkedin', 'facebook', 'instagram', 'newsletter', 'kavalirlabs', 'whatsapp', 'email'],
-  utm_medium: ['organic', 'social', 'email', 'referral', 'cpc', 'paid_social', 'display', 'organic_social', 'messaging'],
-  utm_campaign: [],
-  utm_id: [],
-  utm_content: [],
-  utm_term: [],
-};
+const campaignParameters = [
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term',
+  'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic',
+];
+const campaignToken = /^[a-z\d][a-z\d_-]{0,99}$/i;
+const longNumericToken = /^(?:\d[-_]*){7,}$/;
 
 const referralOrigins = new Set([
   productionOrigin, 'https://www.google.com', 'https://www.google.com.mt', 'https://www.bing.com',
@@ -32,52 +21,33 @@ const referralOrigins = new Set([
   'https://l.facebook.com', 'https://www.instagram.com', 'https://l.instagram.com',
 ]);
 
-type VideoEvent = 'video_start' | 'video_progress' | 'video_complete';
-type AnalyticsEvent =
-  | { event: 'generate_lead' | 'email_click' }
-  | { event: 'consultation_click'; cta_location: 'homepage_contact' }
-  | { event: 'service_click'; service_slug: string }
-  | { event: VideoEvent; video_id: string; video_percent: number | null };
-
 const analyticsWindow = window as Window & {
   dataLayer?: (object | IArguments)[];
   [disableKey]?: boolean;
 };
 
-let active = false;
 let container: HTMLScriptElement | undefined;
-let listeners: AbortController | undefined;
 
-export function track(event: AnalyticsEvent) {
-  if (!active) return;
-  try {
-    analyticsWindow.dataLayer?.push(event);
-  } catch {
-    // A vendor error must not affect forms, links or video playback.
-  }
+function gtag(_command: 'consent', _phase: 'default' | 'update', _state: Record<string, string>) {
+  analyticsWindow.dataLayer?.push(arguments);
 }
 
-function trackLink(event: MouseEvent) {
-  if ((event.type === 'auxclick' && event.button !== 1) || !(event.target instanceof Element)) return;
-  const link = event.target.closest<HTMLAnchorElement>('a[href]');
-  if (!link) return;
-
-  if (link.dataset.analyticsConsultation === 'homepage_contact' && link.href === CALENDLY_URL) {
-    track({ event: 'consultation_click', cta_location: 'homepage_contact' });
-  } else if (link.hasAttribute('data-analytics-service')) {
-    const slug = serviceSlugs.get(link.getAttribute('href') ?? '');
-    if (slug) track({ event: 'service_click', service_slug: slug });
-  } else if (link.hasAttribute('data-analytics-email') && link.protocol === 'mailto:') {
-    track({ event: 'email_click' });
+export function trackLead() {
+  if (analyticsWindow[disableKey] !== false || !container) return;
+  try {
+    analyticsWindow.dataLayer?.push({ event: 'generate_lead' });
+  } catch {
+    // A vendor error must not affect a successful form submission.
   }
 }
 
 function pageLocation(canonical: URL) {
   const incoming = new URLSearchParams(location.search);
   const safe = new URL(canonical.pathname, canonical.origin);
-  for (const [key, values] of Object.entries(campaignValues)) {
-    const value = incoming.get(key)?.toLowerCase();
-    if (value && values.includes(value)) safe.searchParams.set(key, value);
+  for (const key of campaignParameters) {
+    const value = incoming.get(key);
+    // Keep public campaign tokens and drop obvious contact details, including phone numbers.
+    if (value && campaignToken.test(value) && !longNumericToken.test(value)) safe.searchParams.set(key, value);
   }
   return safe.href;
 }
@@ -97,12 +67,9 @@ export function enableAnalytics() {
   if (url.origin !== productionOrigin) return;
 
   const layer = (analyticsWindow.dataLayer ??= []);
-  function consent(_action: 'consent', _phase: 'default' | 'update', _state: Record<string, string>) {
-    layer.push(arguments);
-  }
   analyticsWindow[disableKey] = false;
-  consent('consent', 'default', deniedConsent);
-  consent('consent', 'update', { ...deniedConsent, analytics_storage: 'granted' });
+  gtag('consent', 'default', deniedConsent);
+  gtag('consent', 'update', { ...deniedConsent, analytics_storage: 'granted' });
   layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   layer.push({
     event: 'kavalir_analytics_ready',
@@ -115,15 +82,8 @@ export function enableAnalytics() {
   container.referrerPolicy = 'no-referrer';
   container.src = `https://www.googletagmanager.com/gtm.js?id=${containerId}`;
   container.addEventListener('error', () => {
-    active = false;
-    listeners?.abort();
+    analyticsWindow[disableKey] = true;
   }, { once: true });
-
-  active = true;
-  listeners = new AbortController();
-  document.addEventListener('click', trackLink, { signal: listeners.signal });
-  document.addEventListener('auxclick', trackLink, { signal: listeners.signal });
-  trackVideoPlayback(listeners.signal, (event, video_id, video_percent) => track({ event, video_id, video_percent }));
   document.head.append(container);
 }
 
@@ -152,9 +112,12 @@ function removeAnalyticsCookies() {
 }
 
 export function disableAnalytics() {
-  active = false;
   analyticsWindow[disableKey] = true;
-  listeners?.abort();
+  try {
+    if (container) gtag('consent', 'update', deniedConsent);
+  } catch {
+    // Continue withdrawal if the vendor runtime fails.
+  }
   container?.remove();
   removeAnalyticsCookies();
   // Removing a script does not unload the code it already ran.
