@@ -16,7 +16,6 @@ export const businessProcessAutomation = {
       'Connect your existing systems, automate repetitive workflows and streamline business operations with reliable automation solutions built around your processes.',
     ],
     trust: ['Workflow automation', 'System integration', 'Automated approvals'],
-    secondaryAction: 'demo',
   },
   demos: {
     heading: 'See Business Process Automation in Action',

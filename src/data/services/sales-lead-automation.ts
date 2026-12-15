@@ -16,7 +16,6 @@ export const salesLeadAutomation = {
       'Capture and qualify leads, automate follow-ups and streamline your sales pipeline with intelligent automation that integrates with your existing CRM and business systems.',
     ],
     trust: ['Lead qualification', 'CRM automation', 'Automated follow-ups'],
-    secondaryAction: 'demo',
   },
   demos: {
     heading: 'See Sales & Lead Automation in Action',
