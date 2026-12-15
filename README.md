@@ -1,42 +1,41 @@
-# Astro Starter Kit: Minimal
+# Kavalir Labs website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Source for [kavalirlabs.com](https://kavalirlabs.com), the website of Kavalir Labs, an AI automation agency based in Malta.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+It is a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), and hosted on Vercel.
 
-## 🚀 Project Structure
+## Running it locally
 
-Inside of your Astro project, you'll see the following folders and files:
+You need Node.js 22.23.4 or later. Run these from the project folder:
+
+| Command           | Action                                         |
+| :---------------- | :--------------------------------------------- |
+| `npm install`     | Install dependencies                           |
+| `npm run dev`     | Start the local dev server at `localhost:4321` |
+| `npm run build`   | Build the production site into `dist/`         |
+| `npm run preview` | Serve the built site locally to check it       |
+
+## Where things are
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── pages/          One file per page: home, privacy, 404, the blog and the five service pages
+├── layouts/        Page shells: Layout (every page), ServicePage and BlogArticle
+├── components/     Home page sections, header, footer and cookie banner, plus parts of the blog and service pages
+├── content/blog/   Blog articles in Markdown
+├── data/           Text and settings shared across pages
+├── lib/            Analytics and sharing-image code
+└── styles/         global.css: Tailwind setup, brand colours and fonts
+public/             Files served as they are: icons, the sharing image, robots.txt and the demo videos
+docs/analytics.md   How analytics and cookie consent are set up and tested
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Changing the content
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- **Home page:** `src/pages/index.astro` lists the sections in order. Each section's text is in its own file in `src/components/`, except the testimonials, which are in `src/data/testimonials.ts`.
+- **Service pages:** the text for each page is in `src/data/services/`. `src/layouts/ServicePage.astro` turns it into a page.
+- **Service names and shared links:** `src/data/site.ts` holds the service names and addresses used in the menu and footer, and the Calendly booking link.
+- **Privacy policy:** `src/pages/privacy.astro`.
 
 ## Publishing a blog article
 
@@ -48,6 +47,16 @@ Set `draft: true` while editing to exclude the article from routes, the listing 
 
 For a generated 1200 × 630 sharing image, set `socialCard.title` and `socialCard.alt`. Add `socialCard.subtitle` and `socialCard.label` when helpful. Keep the image text short enough to read in a social preview. The build outputs `social.png` next to the article and adds its absolute URL to the sharing tags and BlogPosting data. Articles without a generated card use their cover image when available and the site's generic image for sharing otherwise.
 
-## 👀 Want to learn more?
+## Outside services
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Formspree** receives the contact form submissions. It is set up in `src/components/Contact.astro`.
+- **Calendly** handles consultation bookings.
+- **Google Tag Manager and Google Analytics** load only after a visitor accepts analytics cookies. See [docs/analytics.md](docs/analytics.md).
+
+## Deployment
+
+Pushing to `main` on GitHub publishes the site to production on Vercel, usually within a minute.
+
+`vercel.json` makes every page address end in a slash and redirects `index.html` addresses to it.
+
+Cloudflare sits in front of Vercel and masks email addresses in the pages it serves, so the live HTML differs slightly from a local build.
