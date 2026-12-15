@@ -19,7 +19,6 @@ interface Props {
 
 const { service } = Astro.props;
 const { seo, hero, benefits, capabilities, useCases, process, security, demos, faq, final } = service;
-const lastDemo = demos?.items.at(-1);
 const site = Astro.site!;
 const canonical = new URL(service.path, site);
 const breadcrumbs = [
@@ -129,17 +128,11 @@ const entities = [
                     </ol>
                   </details>
                 )}
-                {demos.callout && portrait && demo === lastDemo && !process && !security && (
-                  <ServiceCallout copy={demos.callout} dark stacked />
-                )}
               </div>
             </article>
           );
         })}
       </div>
-      {demos.callout && !lastDemo?.video?.portrait && !process && !security && (
-        <ServiceCallout copy={demos.callout} dark />
-      )}
     </ServiceSection>
   )}
 

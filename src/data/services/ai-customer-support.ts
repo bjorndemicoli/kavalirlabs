@@ -147,11 +147,6 @@ export const aiCustomerSupport = {
         },
       },
     ],
-    callout: {
-      heading: 'Explore AI customer support for your business.',
-      description: 'We can design a solution around your customer journeys and existing systems.',
-      action: 'Discuss your use case',
-    },
   },
   faq: {
     label: 'Frequently Asked Questions',

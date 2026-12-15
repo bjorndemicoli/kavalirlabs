@@ -72,7 +72,7 @@ export interface ServicePageData {
   useCases?: SectionCopy & { items: readonly ServiceItem[] };
   process?: SectionCopy & { items: readonly ServiceItem[] };
   security?: SectionCopy & { items: readonly string[] };
-  demos?: SectionCopy & { items: readonly ServiceDemo[]; callout?: ServiceCallout };
+  demos?: SectionCopy & { items: readonly ServiceDemo[] };
   faq: SectionCopy & { items: readonly FAQItem[] };
   final: SectionCopy & { description: string; trust: readonly string[]; closing: string };
 }

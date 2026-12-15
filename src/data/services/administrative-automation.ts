@@ -47,11 +47,6 @@ export const administrativeAutomation = {
         },
       },
     ],
-    callout: {
-      heading: 'Adapt document processing to your documents.',
-      description: 'Invoice processing is one example. The same approach can be adapted to other business documents.',
-      action: 'Discuss your requirements',
-    },
   },
   benefits: {
     label: 'Business Benefits',
