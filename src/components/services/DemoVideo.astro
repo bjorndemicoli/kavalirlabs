@@ -29,9 +29,6 @@ const lazyLoading = { loading: 'lazy' } as const;
       video.portrait ? 'mx-auto aspect-[9/16] max-w-sm lg:max-w-none' : 'aspect-video',
     ]}
   >
-    {video.captions && (
-      <track kind="captions" src={video.captions.src} srclang={video.captions.language} label={video.captions.label} />
-    )}
     <a href={video.src}>Watch {title}</a>
   </video>
 ) : (

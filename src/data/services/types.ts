@@ -38,11 +38,6 @@ export interface DemoVideo {
   uploadDate?: string;
   duration?: string;
   schemaNote?: string;
-  captions?: {
-    src: string;
-    language: string;
-    label: string;
-  };
 }
 
 export interface ServiceDemo {
