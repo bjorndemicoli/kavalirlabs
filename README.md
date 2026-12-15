@@ -25,6 +25,7 @@ src/
 ├── content/blog/   Blog articles in Markdown
 ├── data/           Text and settings shared across pages
 ├── lib/            Analytics and sharing-image code
+├── scripts/inline/ Small scripts placed inside each page so they run before it is first shown
 └── styles/         global.css: Tailwind setup, brand colours and fonts
 public/             Files served as they are: icons, the sharing image, robots.txt and the demo videos
 docs/analytics.md   How analytics and cookie consent are set up and tested
@@ -53,10 +54,20 @@ For a generated 1200 × 630 sharing image, set `socialCard.title` and `socialCar
 - **Calendly** handles consultation bookings.
 - **Google Tag Manager and Google Analytics** load only after a visitor accepts analytics cookies. See [docs/analytics.md](docs/analytics.md).
 
+## Security settings
+
+Every page carries a content security policy, set in `astro.config.mjs`. It lists the only places the browser may load scripts, styles and other files from, and the only places it may send data to: the site itself, Formspree and Google's analytics addresses.
+
+- **Adding an outside service:** add its address to the policy in `astro.config.mjs`, or the browser will block it without any visible error on the page.
+- **Inline scripts:** put them in `src/scripts/inline/` and include them the way `src/layouts/Layout.astro` does. The policy picks up every file in that folder. An `is:inline` script written straight into a page is not covered and can be blocked. Ordinary `<script>` tags in components are covered automatically.
+- **Testing:** the policy is not applied by `npm run dev`. Use `npm run build` and `npm run preview`, and watch the browser console for "Content Security Policy" errors.
+
+`vercel.json` adds three more protective headers to every response.
+
 ## Deployment
 
 Pushing to `main` on GitHub publishes the site to production on Vercel, usually within a minute.
 
-`vercel.json` makes every page address end in a slash and redirects `index.html` addresses to it.
+`vercel.json` also makes every page address end in a slash and redirects `index.html` addresses to it.
 
 Cloudflare sits in front of Vercel and masks email addresses in the pages it serves, so the live HTML differs slightly from a local build.

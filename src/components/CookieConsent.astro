@@ -1,4 +1,7 @@
 ---
+// Placed in the page as an inline script so the panel shows with the first paint.
+import cookiePanel from '../scripts/inline/cookie-panel.js?raw';
+
 const preferenceKey = 'kavalir-cookie-consent-v1';
 const choiceClass =
   'min-h-11 rounded-xl border border-teal-400/70 px-4 py-2 text-sm font-semibold text-offwhite transition-colors hover:bg-teal-400/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300';
@@ -30,20 +33,7 @@ const choiceClass =
   </div>
 </section>
 
-<script is:inline>
-  (() => {
-    // Let first-time visitors see the panel with the initial paint. The bundled
-    // script enables its controls when the consent handlers are ready.
-    const panel = document.getElementById('cookie-consent');
-    let preference;
-    try {
-      preference = localStorage.getItem(panel.dataset.preferenceKey);
-    } catch {
-      // The visitor can still choose for the current page.
-    }
-    panel.hidden = preference === 'accepted' || preference === 'rejected';
-  })();
-</script>
+<script is:inline set:html={cookiePanel} />
 
 <style>
   :global(html) {

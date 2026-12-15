@@ -8,6 +8,10 @@ import { homepageSchema } from '../data/structured-data';
 // The two font files every page uses, preloaded so text renders in its final font sooner.
 import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+// These run before first paint, so they are placed in the page as inline scripts. The content
+// security policy in astro.config.mjs fingerprints every file in src/scripts/inline/.
+import headerAtTop from '../scripts/inline/header-at-top.js?raw';
+import scrollReveal from '../scripts/inline/scroll-reveal.js?raw';
 
 interface Props {
   title: string;
@@ -68,54 +72,10 @@ const shareImageAlt = socialImage?.alt ?? 'Kavalir Labs. Less manual work. More 
     {isHome && <StructuredData entities={homepageSchema(Astro.site!)} />}
     <slot name="head" />
 
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        // Header: see-through while the page is at the very top (styles in global.css).
-        var updateHeader = function () {
-          root.classList.toggle('header-at-top', window.scrollY < 8);
-        };
-        updateHeader();
-        window.addEventListener('scroll', updateHeader, { passive: true });
-        window.addEventListener('pageshow', updateHeader);
-      })();
-    </script>
+    <script is:inline set:html={headerAtTop} />
 
     {/* Only the homepage uses scroll reveal. Set its initial state before first paint. */}
-    {isHome && (
-      <script is:inline>
-        (function () {
-          if (
-            !('IntersectionObserver' in window) ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ) {
-            return;
-          }
-          var root = document.documentElement;
-          root.classList.add('reveal-on');
-          document.addEventListener('DOMContentLoaded', function () {
-            try {
-              var observer = new IntersectionObserver(
-                function (entries) {
-                  entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                      entry.target.classList.add('is-visible');
-                      observer.unobserve(entry.target);
-                    }
-                  });
-                },
-                { rootMargin: '0px 0px -8% 0px', threshold: 0.15 }
-              );
-              document.querySelectorAll('[data-reveal]').forEach(function (el) {
-                observer.observe(el);
-              });
-            } catch (error) {
-              root.classList.remove('reveal-on');
-            }
-          });
-        })();
-      </script>
-    )}
+    {isHome && <script is:inline set:html={scrollReveal} />}
   </head>
   <body>
     <a
