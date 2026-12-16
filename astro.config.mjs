@@ -32,8 +32,9 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        // Google Analytics, then the Tag Assistant badge.
-        "img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com",
+        // Google Analytics, then the Tag Assistant badge. `data:` is an image written out inside
+        // a stylesheet or page instead of fetched from an address; the badge's logo is one.
+        "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://ssl.gstatic.com https://www.gstatic.com",
         // The site's fonts are its own files. The rest is the Tag Assistant badge.
         "font-src 'self' https://fonts.gstatic.com data:",
         // Formspree receives the contact form. The rest is Google Analytics.
