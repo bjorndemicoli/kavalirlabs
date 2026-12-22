@@ -1,5 +1,5 @@
 import type { FAQItem, ServiceDemo } from './services/types';
-import { ORGANIZATION_ID, SITE_NAME, WEBSITE_ID } from './site';
+import { FACEBOOK_URL, LINKEDIN_URL, ORGANIZATION_ID, SITE_NAME, WEBSITE_ID } from './site';
 
 export type Breadcrumb = { name: string; href: string };
 export type SchemaEntity = Readonly<{ '@type': string; [key: string]: unknown }>;
@@ -30,10 +30,7 @@ export function homepageSchema(site: URL) {
       email: 'info@kavalirlabs.com',
       logo: new URL('/apple-touch-icon.png', site).href,
       address: { '@type': 'PostalAddress', addressCountry: 'MT' },
-      sameAs: [
-        'https://www.facebook.com/kavalirlabs',
-        'https://www.linkedin.com/company/kavalirlabs',
-      ],
+      sameAs: [FACEBOOK_URL, LINKEDIN_URL],
     },
     {
       ...websiteReference(site),

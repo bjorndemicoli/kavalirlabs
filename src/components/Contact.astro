@@ -1,14 +1,16 @@
 ---
 // Section 8: Let's Talk (final call to action)
-// The label, headline, intro, the two option names, the email address and the
-// thank-you text are the client's wording or choices. Do not reword without asking.
+// The label, headline, intro, the two option names, the email address, the WhatsApp
+// link and the thank-you text are the client's wording or choices. Do not reword without asking.
 
-import { CALENDLY_URL } from '../data/site';
+import { CALENDLY_URL, WHATSAPP_URL } from '../data/site';
 import { eyebrow, focusColor, focusRing, primaryButton, sectionContainer, sectionHeading, subheading } from '../styles/classes';
 
 const formspreeEndpoint = 'https://formspree.io/f/xyewwykj';
 const email = 'info@kavalirlabs.com';
 
+// The email address and the WhatsApp link under the booking button.
+const contactLinkClass = `font-medium text-offwhite underline decoration-teal-400 decoration-2 underline-offset-4 transition-colors hover:text-teal-300 ${focusRing.near} ${focusColor.base}`;
 const labelClass = 'block text-sm font-medium text-offwhite';
 const fieldClass =
   'mt-2 block w-full rounded-xl border border-slate-blue-400/80 bg-navy-900/70 px-4 py-3 text-base text-offwhite transition-colors focus:border-teal-400 focus:outline-2 focus:outline-offset-2 focus:outline-teal-400 aria-[invalid=true]:border-red-300';
@@ -70,10 +72,12 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
       </div>
 
       <p class="mt-6 text-base text-slate-blue-300">
-        Or email <a
-          href={`mailto:${email}`}
-          class:list={['font-medium text-offwhite underline decoration-teal-400 decoration-2 underline-offset-4 transition-colors hover:text-teal-300', focusRing.near, focusColor.base]}
-          >{email}</a
+        Or email <a href={`mailto:${email}`} class={contactLinkClass}>{email}</a> or message us on <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={contactLinkClass}
+          >WhatsApp<span class="sr-only"> (opens in a new tab)</span></a
         >
       </p>
     </div>

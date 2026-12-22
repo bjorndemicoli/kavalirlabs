@@ -1,10 +1,16 @@
 ---
 // Site footer, shown on every page.
-import { BLOG_URL, serviceNavigation } from '../data/site';
+import { BLOG_URL, FACEBOOK_URL, LINKEDIN_URL, WHATSAPP_URL, serviceNavigation } from '../data/site';
 import { focusColor, focusRing } from '../styles/classes';
 
 const year = new Date().getFullYear();
 const email = 'info@kavalirlabs.com';
+// Each opens in a new tab, so the visitor keeps this site open.
+const socialLinks = [
+  { name: 'WhatsApp', href: WHATSAPP_URL },
+  { name: 'LinkedIn', href: LINKEDIN_URL },
+  { name: 'Facebook', href: FACEBOOK_URL },
+];
 const linkClass = `inline-block py-1 text-offwhite underline-offset-4 transition-colors hover:text-teal-300 hover:underline ${focusRing.near} ${focusColor.base}`;
 ---
 
@@ -50,6 +56,13 @@ const linkClass = `inline-block py-1 text-offwhite underline-offset-4 transition
           <button type="button" data-cookie-settings aria-controls="cookie-consent" aria-expanded="false" class:list={[linkClass, 'invisible cursor-pointer']}>Cookie Settings</button>
         </li>
         <li><a href={`mailto:${email}`} class={linkClass}>{email}</a></li>
+        {socialLinks.map(({ name, href }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer" class={linkClass}>
+              {name}<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>

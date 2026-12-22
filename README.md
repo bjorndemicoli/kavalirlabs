@@ -35,7 +35,7 @@ docs/analytics.md   How analytics and cookie consent are set up and tested
 
 - **Home page:** `src/pages/index.astro` lists the sections in order. Each section's text is in its own file in `src/components/`, except the testimonials, which are in `src/data/testimonials.ts`.
 - **Service pages:** the text for each page is in `src/data/services/`. `src/layouts/ServicePage.astro` turns it into a page.
-- **Service names and shared links:** `src/data/site.ts` holds the service names and addresses used in the menu and footer, and the Calendly booking link.
+- **Service names and shared links:** `src/data/site.ts` holds the service names and addresses used in the menu and footer, the Calendly booking link, and the WhatsApp, LinkedIn and Facebook addresses.
 - **Privacy policy:** `src/pages/privacy.astro`.
 
 ## Publishing a blog article

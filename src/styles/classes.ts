@@ -33,7 +33,7 @@ export const sectionHeading =
 /** Smaller heading inside a section, such as the title of a card. Add a text size. */
 export const subheading = 'font-display font-semibold leading-snug tracking-tight';
 
-/** Solid teal button. Add the side padding: `px-8`, except on the WhatsApp button. */
+/** Solid teal button. Add the side padding: `px-8`, except on the booking button in the contact section. */
 export const primaryButton = `rounded-full bg-teal-400 py-4 text-base font-semibold text-navy-950 transition hover:bg-teal-300 ${focusRing.near} ${focusColor.light}`;
 
 /** Width and spacing of a full home page section. */
