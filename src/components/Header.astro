@@ -3,6 +3,7 @@
 // Links start with "/" so they also work from the privacy policy and 404 pages.
 import { BLOG_URL, CONTACT_URL } from '../data/site';
 import ServiceMenu from './ServiceMenu.astro';
+import { focusColor, focusRing } from '../styles/classes';
 
 interface Props {
   solid?: boolean;
@@ -17,8 +18,7 @@ const links = [
   { href: BLOG_URL, label: 'Blog' },
 ];
 
-const focusClass =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400';
+const focusClass = `${focusRing.near} ${focusColor.base}`;
 ---
 
 {/* Background and border come from .site-header in global.css (see-through at the very top). */}

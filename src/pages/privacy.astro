@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { sectionHeading } from '../styles/classes';
 
 const email = 'info@kavalirlabs.com';
 const lastUpdated = '15 December 2026';
@@ -13,7 +14,7 @@ const lastUpdated = '15 December 2026';
     <div class="mx-auto max-w-3xl px-6 pb-16 pt-36 sm:pb-20">
       <h1
         id="privacy-heading"
-        class="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+        class={sectionHeading}
       >
         Privacy <span class="text-teal-400">Policy</span>
       </h1>

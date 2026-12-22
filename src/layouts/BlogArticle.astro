@@ -6,6 +6,7 @@ import StructuredData from '../components/StructuredData.astro';
 import { blogBreadcrumbs, blogPath, blogSocialImage, formatBlogDate, readingMinutes, type BlogEntry } from '../data/blog';
 import { breadcrumbSchema, organizationIdentity, organizationReference, websiteReference } from '../data/structured-data';
 import Layout from './Layout.astro';
+import { focusColor, focusRing } from '../styles/classes';
 
 interface Props {
   post: BlogEntry;
@@ -73,7 +74,7 @@ const entities = [
           <p class="font-display text-lg font-semibold">On this page</p>
           <ul role="list" class="mt-3 space-y-2.5 text-sm leading-6 sm:text-base">
             {contents.map(({ slug, text }) => (
-              <li><a href={`#${slug}`} class="rounded-sm font-medium text-navy-900 underline decoration-teal-700 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{text}</a></li>
+              <li><a href={`#${slug}`} class:list={['rounded-sm font-medium text-navy-900 underline decoration-teal-700 underline-offset-4 hover:decoration-2', focusRing.far, focusColor.dark]}>{text}</a></li>
             ))}
           </ul>
         </nav>

@@ -4,6 +4,7 @@
 // thank-you text are the client's wording or choices. Do not reword without asking.
 
 import { CALENDLY_URL } from '../data/site';
+import { eyebrow, focusColor, focusRing, primaryButton, sectionContainer, sectionHeading, subheading } from '../styles/classes';
 
 const formspreeEndpoint = 'https://formspree.io/f/xyewwykj';
 const email = 'info@kavalirlabs.com';
@@ -30,13 +31,13 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
     </div>
   </div>
 
-  <div class="mx-auto max-w-6xl px-6 py-24 sm:py-32 lg:grid lg:grid-cols-2 lg:gap-16">
+  <div class:list={[sectionContainer, 'lg:grid lg:grid-cols-2 lg:gap-16']}>
     {/* Left: headline, intro, booking link and email address */}
     <div data-reveal>
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-400">Let's Talk</p>
+      <p class:list={[eyebrow, 'text-teal-400']}>Let's Talk</p>
       <h2
         id="contact-heading"
-        class="mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-offwhite sm:text-5xl lg:text-6xl"
+        class:list={[sectionHeading, 'mt-5 text-balance text-offwhite']}
       >
         Ready to <span class="text-teal-400">work smarter?</span>
       </h2>
@@ -49,7 +50,7 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
           href={CALENDLY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-teal-400 px-5 py-4 text-base font-semibold text-navy-950 transition hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 sm:w-auto sm:px-8"
+          class:list={[primaryButton, 'inline-flex w-full items-center justify-center gap-3 whitespace-nowrap px-5 sm:w-auto sm:px-8']}
         >
           Book a Free Consultation
           <svg
@@ -71,7 +72,7 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
       <p class="mt-6 text-base text-slate-blue-300">
         Or email <a
           href={`mailto:${email}`}
-          class="font-medium text-offwhite underline decoration-teal-400 decoration-2 underline-offset-4 transition-colors hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+          class:list={['font-medium text-offwhite underline decoration-teal-400 decoration-2 underline-offset-4 transition-colors hover:text-teal-300', focusRing.near, focusColor.base]}
           >{email}</a
         >
       </p>
@@ -83,7 +84,7 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
       style="--reveal-delay: 100ms"
       class="mt-14 rounded-2xl border border-slate-blue-500/25 bg-navy-800/60 p-8 lg:mt-0 xl:p-10"
     >
-      <h3 class="font-display text-2xl font-semibold leading-snug tracking-tight text-offwhite">
+      <h3 class:list={[subheading, 'text-2xl text-offwhite']}>
         Send Us a Message
       </h3>
 
@@ -152,7 +153,7 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
         <button
           type="submit"
           data-fs-submit-btn
-          class="w-full rounded-full bg-teal-400 px-8 py-4 text-base font-semibold text-navy-950 transition hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+          class:list={[primaryButton, 'w-full px-8 disabled:cursor-wait disabled:opacity-60 sm:w-auto']}
         >
           Send Message
         </button>
@@ -160,7 +161,7 @@ const fieldErrorClass = 'mt-2 hidden text-sm text-red-300 data-[fs-active]:block
         <p class="text-sm leading-relaxed text-slate-blue-300">
           We only use your details to reply to you. Read our <a
             href="/privacy/"
-            class="font-medium text-offwhite underline decoration-teal-400 underline-offset-4 transition-colors hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+            class:list={['font-medium text-offwhite underline decoration-teal-400 underline-offset-4 transition-colors hover:text-teal-300', focusRing.near, focusColor.base]}
             >Privacy Policy</a
           >.
         </p>

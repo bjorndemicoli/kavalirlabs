@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import type { ServiceItem } from '../../data/services/types';
+import { focusColor, focusRing, subheading } from '../../styles/classes';
 
 interface Props {
   items: readonly ServiceItem[];
@@ -34,7 +35,7 @@ const itemClasses = {
         </span>
       )}
       <div>
-        <h3 class="font-display text-xl font-semibold leading-snug tracking-tight">{title}</h3>
+        <h3 class:list={[subheading, 'text-xl']}>{title}</h3>
         <p class:list={['mt-2 text-base leading-relaxed', dark ? 'text-slate-blue-300' : 'text-slate-blue-600']}>
           {description}
         </p>
@@ -44,10 +45,11 @@ const itemClasses = {
             <a
               href={relatedService.service.path}
               class:list={[
-                'rounded-sm font-semibold underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4',
+                'rounded-sm font-semibold underline underline-offset-4 transition-colors',
+                focusRing.far,
                 dark
-                  ? 'text-teal-300 hover:text-offwhite focus-visible:outline-teal-300'
-                  : 'text-teal-700 hover:text-navy-900 focus-visible:outline-teal-700',
+                  ? ['text-teal-300 hover:text-offwhite', focusColor.light]
+                  : ['text-teal-700 hover:text-navy-900', focusColor.dark],
               ]}
             >{relatedService.service.name}</a>{' '}{relatedService.after}
           </p>

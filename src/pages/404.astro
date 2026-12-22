@@ -1,6 +1,7 @@
 ---
 // Shown by the web host for addresses that do not exist. Kept out of search results.
 import Layout from '../layouts/Layout.astro';
+import { primaryButton, sectionHeading } from '../styles/classes';
 ---
 
 <Layout
@@ -12,7 +13,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="mx-auto w-full max-w-3xl px-6 pb-24 pt-36 text-center">
       <h1
         id="not-found-heading"
-        class="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+        class={sectionHeading}
       >
         Page <span class="text-teal-400">not found</span>
       </h1>
@@ -22,7 +23,7 @@ import Layout from '../layouts/Layout.astro';
       <div class="mt-10">
         <a
           href="/"
-          class="inline-block rounded-full bg-teal-400 px-8 py-4 text-base font-semibold text-navy-950 transition hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+          class:list={[primaryButton, 'inline-block px-8']}
         >
           Back to the home page
         </a>

@@ -1,5 +1,6 @@
 ---
 import { serviceNavigation, SERVICES_URL } from '../data/site';
+import { focusColor, focusRing } from '../styles/classes';
 
 interface Props {
   mobile?: boolean;
@@ -11,8 +12,7 @@ const links = [
   ...Object.values(serviceNavigation),
 ];
 
-const focusClass =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400';
+const focusClass = `${focusRing.near} ${focusColor.base}`;
 ---
 
 <details data-service-menu class="group/services relative">

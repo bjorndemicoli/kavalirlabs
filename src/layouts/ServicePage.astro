@@ -12,6 +12,7 @@ import ServiceSection from '../components/services/ServiceSection.astro';
 import { SERVICES_URL } from '../data/site';
 import { breadcrumbSchema, faqSchema, organizationReference, videoSchema } from '../data/structured-data';
 import type { ServicePageData } from '../data/services/types';
+import { eyebrow, focusColor, focusRing, subheading } from '../styles/classes';
 
 interface Props {
   service: ServicePageData;
@@ -56,7 +57,7 @@ const entities = [
             <li class="flex items-center gap-3">
               {index > 0 && <span aria-hidden="true" class="text-slate-blue-300">/</span>}
               {current ? <span aria-current="page" class="text-offwhite">{name}</span> : (
-                <a href={href} class="rounded-sm text-slate-blue-300 underline-offset-4 hover:text-teal-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400">
+                <a href={href} class:list={['rounded-sm text-slate-blue-300 underline-offset-4 hover:text-teal-300 hover:underline', focusRing.far, focusColor.base]}>
                   {name}
                 </a>
               )}
@@ -67,7 +68,7 @@ const entities = [
 
       <div class="lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-end lg:gap-12">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-400">{hero.label}</p>
+          <p class:list={[eyebrow, 'text-teal-400']}>{hero.label}</p>
           <h1 id="service-heading" class="mt-5 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4rem]">
             {hero.heading}
           </h1>
@@ -108,7 +109,7 @@ const entities = [
               ]}
             >
               <div class:list={['lg:col-start-2', portrait ? 'lg:row-start-2' : 'lg:row-start-1']}>
-                <h3 id={`demo-title-${index}`} class="font-display text-2xl font-semibold leading-snug tracking-tight">{demo.title}</h3>
+                <h3 id={`demo-title-${index}`} class:list={[subheading, 'text-2xl']}>{demo.title}</h3>
                 <p class="mt-3 text-base leading-relaxed text-slate-blue-300">{demo.description}</p>
               </div>
               <div class="lg:col-start-1 lg:row-start-1 lg:row-end-[-1]">
@@ -136,7 +137,7 @@ const entities = [
                 <Icon name={item.icon} class="h-6 w-6" />
               </span>
             )}
-            <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
+            <h3 class:list={[subheading, 'mt-5 text-xl']}>{item.title}</h3>
             <p class="mt-2 text-base leading-relaxed text-slate-blue-300">{item.description}</p>
           </article>
         ))}
@@ -163,7 +164,7 @@ const entities = [
                 <Icon name={item.icon} class="h-6 w-6" />
               </span>
             )}
-            <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
+            <h3 class:list={[subheading, 'mt-5 text-xl']}>{item.title}</h3>
             <p class="mt-2 text-base leading-relaxed text-slate-blue-600">{item.description}</p>
           </li>
         ))}

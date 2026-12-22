@@ -1,10 +1,10 @@
 ---
 // Placed in the page as an inline script so the panel shows with the first paint.
 import cookiePanel from '../scripts/inline/cookie-panel.js?raw';
+import { focusColor, focusRing } from '../styles/classes';
 
 const preferenceKey = 'kavalir-cookie-consent-v1';
-const choiceClass =
-  'min-h-11 rounded-xl border border-teal-400/70 px-4 py-2 text-sm font-semibold text-offwhite transition-colors hover:bg-teal-400/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300';
+const choiceClass = `min-h-11 rounded-xl border border-teal-400/70 px-4 py-2 text-sm font-semibold text-offwhite transition-colors hover:bg-teal-400/15 ${focusRing.near} ${focusColor.light}`;
 ---
 
 <section
@@ -17,13 +17,13 @@ const choiceClass =
 >
   <div class="sm:flex sm:items-center sm:gap-6">
     <div>
-      <h2 id="cookie-consent-heading" tabindex="-1" class="rounded-sm font-display text-xl font-semibold focus-visible:outline-2 focus-visible:outline-teal-300">Your Privacy Matters</h2>
+      <h2 id="cookie-consent-heading" tabindex="-1" class:list={['rounded-sm font-display text-xl font-semibold', focusRing.flush, focusColor.light]}>Your Privacy Matters</h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-blue-300">
         We use essential technologies to operate our website and optional analytics cookies to understand how visitors use it and improve their experience.
       </p>
       <a
         href="/privacy/"
-        class="mt-1 inline-flex min-h-8 items-center rounded-sm text-sm font-medium text-teal-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+        class:list={['mt-1 inline-flex min-h-8 items-center rounded-sm text-sm font-medium text-teal-300 underline underline-offset-4', focusRing.near, focusColor.light]}
       >Privacy Policy</a>
     </div>
     <div class="mt-3 grid grid-cols-2 gap-3 sm:mt-0 sm:shrink-0 sm:grid-cols-1 lg:grid-cols-2">

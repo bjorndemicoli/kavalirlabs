@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { testimonials } from '../data/testimonials';
+import { sectionHeading } from '../styles/classes';
 ---
 
 <section
@@ -15,7 +16,7 @@ import { testimonials } from '../data/testimonials';
       </p>
       <h2
         id="testimonials-heading"
-        class="mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+        class:list={[sectionHeading, 'mt-5 text-balance']}
       >
         Built on Experience. Backed by Trust.
       </h2>

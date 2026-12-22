@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { serviceNavigation } from '../data/site';
+import { eyebrow, focusColor, focusRing, sectionContainer, sectionHeading, subheading } from '../styles/classes';
 
 // Section 3: Our Services
 // The label, heading, service names, descriptions, examples and the closing message
@@ -71,12 +72,12 @@ const services = [
 ---
 
 <section id="services" aria-labelledby="services-heading" class="bg-navy-900 text-offwhite">
-  <div class="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+  <div class={sectionContainer}>
     <div data-reveal>
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-400">Our Services</p>
+      <p class:list={[eyebrow, 'text-teal-400']}>Our Services</p>
       <h2
         id="services-heading"
-        class="mt-5 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.1] tracking-tight text-offwhite sm:text-5xl lg:text-6xl"
+        class:list={[sectionHeading, 'mt-5 max-w-4xl text-balance text-offwhite']}
       >
         AI Automation Services for <span class="text-teal-400">Modern Businesses</span>
       </h2>
@@ -111,7 +112,7 @@ const services = [
             >
               <Icon name={service.icon} class="h-7 w-7" />
             </div>
-            <h3 class="mt-6 font-display text-xl font-semibold leading-snug tracking-tight text-offwhite">
+            <h3 class:list={[subheading, 'mt-6 text-xl text-offwhite']}>
               {service.title}
             </h3>
             <p class="mt-3 text-base leading-relaxed text-slate-blue-300">{service.description}</p>
@@ -126,7 +127,7 @@ const services = [
               </ul>
               <a
                 href={service.href}
-                class="mt-5 inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-400 underline decoration-teal-400/60 underline-offset-4 transition-colors hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400"
+                class:list={['mt-5 inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-400 underline decoration-teal-400/60 underline-offset-4 transition-colors hover:text-teal-300', focusRing.far, focusColor.base]}
               >
                 Explore {service.title}
               </a>
@@ -139,10 +140,10 @@ const services = [
       <li data-reveal class="md:col-span-4 lg:col-span-6">
         <a
           href="#contact"
-          class="group flex items-center justify-between gap-6 rounded-2xl border border-dashed border-teal-400/50 p-8 transition-colors hover:border-teal-400 hover:bg-teal-400/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+          class:list={['group flex items-center justify-between gap-6 rounded-2xl border border-dashed border-teal-400/50 p-8 transition-colors hover:border-teal-400 hover:bg-teal-400/5', focusRing.near, focusColor.base]}
         >
           <span class="block">
-            <span class="block text-balance font-display text-2xl font-semibold leading-snug tracking-tight text-offwhite">Have something else in mind?</span>{' '}
+            <span class:list={[subheading, 'block text-balance text-2xl text-offwhite']}>Have something else in mind?</span>{' '}
             <span class="mt-2 block text-base leading-relaxed text-slate-blue-300">We build solutions around your business.</span>
           </span>
           <span

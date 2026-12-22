@@ -1,11 +1,11 @@
 ---
 // Site footer, shown on every page.
 import { BLOG_URL, serviceNavigation } from '../data/site';
+import { focusColor, focusRing } from '../styles/classes';
 
 const year = new Date().getFullYear();
 const email = 'info@kavalirlabs.com';
-const linkClass =
-  'inline-block py-1 text-offwhite underline-offset-4 transition-colors hover:text-teal-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400';
+const linkClass = `inline-block py-1 text-offwhite underline-offset-4 transition-colors hover:text-teal-300 hover:underline ${focusRing.near} ${focusColor.base}`;
 ---
 
 <footer class="border-t border-slate-blue-500/20 bg-navy-950 text-slate-blue-300">
@@ -15,7 +15,7 @@ const linkClass =
     <div>
       <a
         href="/"
-        class="font-display text-xl font-semibold tracking-tight text-offwhite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400"
+        class:list={['font-display text-xl font-semibold tracking-tight text-offwhite', focusRing.far, focusColor.base]}
       >
         Kavalir<span class="text-teal-400"> Labs</span>
       </a>

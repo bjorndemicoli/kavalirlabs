@@ -1,5 +1,6 @@
 ---
 import type { FAQItem } from '../data/services/types';
+import { focusColor, focusRing, subheading } from '../styles/classes';
 
 interface Props {
   items: readonly FAQItem[];
@@ -13,8 +14,8 @@ const { items, class: className, reveal = false } = Astro.props;
 <div data-reveal={reveal ? '' : undefined} class:list={['divide-y divide-navy-900/10 border-y border-navy-900/10', className]}>
   {items.map(({ question, answer, answerLink }) => (
     <details class="group">
-      <summary class="group/summary cursor-pointer list-none rounded-lg py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 [&::-webkit-details-marker]:hidden">
-        <h3 class="flex items-center justify-between gap-6 font-display text-lg font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover/summary:text-teal-700 sm:text-xl">
+      <summary class:list={['group/summary cursor-pointer list-none rounded-lg py-6 [&::-webkit-details-marker]:hidden', focusRing.far, focusColor.dark]}>
+        <h3 class:list={[subheading, 'flex items-center justify-between gap-6 text-lg text-navy-900 transition-colors group-hover/summary:text-teal-700 sm:text-xl']}>
           {question}
           <span
             aria-hidden="true"
@@ -33,7 +34,7 @@ const { items, class: className, reveal = false } = Astro.props;
           return (
             <p>{paragraph.slice(0, start)}<a
               href={answerLink.href}
-              class="rounded-sm font-semibold text-teal-700 underline underline-offset-4 hover:text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+              class:list={['rounded-sm font-semibold text-teal-700 underline underline-offset-4 hover:text-navy-900', focusRing.far, focusColor.dark]}
             >{answerLink.text}</a>{paragraph.slice(start + answerLink.text.length)}</p>
           );
         })}

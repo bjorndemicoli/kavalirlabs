@@ -26,7 +26,7 @@ src/
 ├── data/           Text and settings shared across pages
 ├── lib/            Analytics and sharing-image code
 ├── scripts/inline/ Small scripts placed inside each page so they run before it is first shown
-└── styles/         global.css: Tailwind setup, brand colours and fonts
+└── styles/         global.css: Tailwind setup, brand colours and fonts. classes.ts: styling several components share
 public/             Files served as they are: icons, the sharing image, robots.txt and the demo videos
 docs/analytics.md   How analytics and cookie consent are set up and tested
 ```

@@ -3,6 +3,8 @@
 // The heading and the four titles are the client's wording, and the descriptions
 // are the draft the client approved. Do not reword without asking.
 // Client rule for this section: no testimonials, statistics or guarantees unless real.
+import { sectionContainer, subheading } from '../styles/classes';
+
 const reasons = [
   {
     icon: 'check',
@@ -47,7 +49,7 @@ const reasons = [
     </div>
   </div>
 
-  <div class="mx-auto max-w-6xl px-6 py-24 sm:py-32 lg:grid lg:grid-cols-[5fr_7fr] lg:gap-16">
+  <div class:list={[sectionContainer, 'lg:grid lg:grid-cols-[5fr_7fr] lg:gap-16']}>
     {/* From 1024px the heading stays in view while the reasons scroll past. */}
     <div data-reveal class="lg:sticky lg:top-24 lg:self-start">
       <h2
@@ -112,7 +114,7 @@ const reasons = [
               </svg>
             </div>
             <div>
-              <h3 class="font-display text-xl font-semibold leading-snug tracking-tight text-offwhite sm:text-2xl">
+              <h3 class:list={[subheading, 'text-xl text-offwhite sm:text-2xl']}>
                 {reason.title}
               </h3>
               <p class="mt-2 text-base leading-relaxed text-slate-blue-300">{reason.description}</p>
