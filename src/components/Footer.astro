@@ -11,12 +11,14 @@ const socialLinks = [
   { name: 'LinkedIn', href: LINKEDIN_URL },
   { name: 'Facebook', href: FACEBOOK_URL },
 ];
+const headingClass = 'mb-3 font-display text-base font-semibold text-offwhite';
+const listClass = 'space-y-1 text-sm';
 const linkClass = `inline-block py-1 text-offwhite underline-offset-4 transition-colors hover:text-teal-300 hover:underline ${focusRing.near} ${focusColor.base}`;
 ---
 
 <footer class="border-t border-slate-blue-500/20 bg-navy-950 text-slate-blue-300">
   <div
-    class="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_auto]"
+    class="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] xl:gap-x-16"
   >
     <div>
       <a
@@ -30,8 +32,8 @@ const linkClass = `inline-block py-1 text-offwhite underline-offset-4 transition
     </div>
 
     <nav aria-labelledby="footer-services-heading" class="sm:col-start-2 sm:row-span-2 lg:row-span-1">
-      <h2 id="footer-services-heading" class="mb-3 font-display text-base font-semibold text-offwhite">Services</h2>
-      <ul role="list" class="space-y-1 text-sm">
+      <h2 id="footer-services-heading" class={headingClass}>Services</h2>
+      <ul role="list" class={listClass}>
         {Object.values(serviceNavigation).map(({ name, path }) => (
           <li>
             <a
@@ -46,24 +48,37 @@ const linkClass = `inline-block py-1 text-offwhite underline-offset-4 transition
       </ul>
     </nav>
 
-    <nav aria-label="Footer" class="sm:col-start-1 sm:row-start-2 lg:col-start-3 lg:row-start-1">
-      <ul role="list" class="flex flex-col gap-2 text-sm">
-        <li>
-          <a href={BLOG_URL} aria-current={Astro.url.pathname === BLOG_URL ? 'page' : undefined} class:list={[linkClass, 'aria-[current=page]:text-teal-300']}>Blog</a>
-        </li>
-        <li><a href="/privacy/" class={linkClass}>Privacy Policy</a></li>
-        <li>
-          <button type="button" data-cookie-settings aria-controls="cookie-consent" aria-expanded="false" class:list={[linkClass, 'invisible cursor-pointer']}>Cookie Settings</button>
-        </li>
-        <li><a href={`mailto:${email}`} class={linkClass}>{email}</a></li>
-        {socialLinks.map(({ name, href }) => (
+    {/*
+      Two short lists. Phones and tablets show them side by side, stacking them when the screen is
+      too narrow for both. From 1024px each becomes a column of its own, next to Services.
+    */}
+    <div class="flex flex-wrap gap-x-10 gap-y-8 sm:col-start-1 sm:row-start-2 lg:contents">
+      <nav aria-labelledby="footer-company-heading">
+        <h2 id="footer-company-heading" class={headingClass}>Company</h2>
+        <ul role="list" class={listClass}>
           <li>
-            <a href={href} target="_blank" rel="noopener noreferrer" class={linkClass}>
-              {name}<span class="sr-only"> (opens in a new tab)</span>
-            </a>
+            <a href={BLOG_URL} aria-current={Astro.url.pathname === BLOG_URL ? 'page' : undefined} class:list={[linkClass, 'aria-[current=page]:text-teal-300']}>Blog</a>
           </li>
-        ))}
-      </ul>
-    </nav>
+          <li><a href="/privacy/" class={linkClass}>Privacy Policy</a></li>
+          <li>
+            <button type="button" data-cookie-settings aria-controls="cookie-consent" aria-expanded="false" class:list={[linkClass, 'invisible cursor-pointer']}>Cookie Settings</button>
+          </li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class={headingClass}>Connect</h2>
+        <ul role="list" class={listClass}>
+          <li><a href={`mailto:${email}`} class={linkClass}>{email}</a></li>
+          {socialLinks.map(({ name, href }) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                {name}<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </div>
 </footer>
